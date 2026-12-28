@@ -4,9 +4,6 @@
 
 **为什么改成“纯补丁”模式**：上游模组更新极快，直接囤积修改后的整包 `.luau` / `.dll` / `.asi` 很容易滞后并覆盖新版功能。本仓库**不再分发任何上游模组原文件**——你只需永远从原作者处下载最新原版，再运行对应补丁脚本，即可在本地自动备份 `.en.bak` 并跨版本安全汉化。
 
-> **VISF 独立汉化仓库（GPL-3.0 完整源码 + 预编译 `visf.dll`）**
-> - 如果你在找 **VISF（VI Sex Framework / VISF-VISE-Port v1.2.0）** 的全量简体中文版（含 Esc 设置页、手机短信/Pester/Fappages、右下角互动与键位图标对齐修复、微软雅黑字体与按字换行），请前往独立仓库：**[Feng-hua-A/VISF-VISE-Port-ZH-CN](https://github.com/Feng-hua-A/VISF-VISE-Port-ZH-CN)**（可在 [Releases](https://github.com/Feng-hua-A/VISF-VISE-Port-ZH-CN/releases) 直接下载 `visf.dll`）。
-
 ---
 
 ## 一、一键简体中文补丁列表（上游尚无官方中文）
@@ -32,7 +29,8 @@
 | :--- | :--- | :--- |
 | **VISE Menu** | 已合入官方主线（[PR #519](https://github.com/letilav0/VISE/pull/519)，`v1.1.0+` / 现 `v1.2.0` 原生内置 3,325 条简中） | 直接安装 [letilav0/VISE](https://github.com/letilav0/VISE/releases)，自动跟随游戏语言或菜单选简体中文 |
 | **ModMee Character Editor** | 已合入官方正式版（[PR #155](https://github.com/Modmee/modmee-character-editor/pull/155)，`v0.43.4+` / 现 `v0.43.6` 原生内置 3,633 条简中） | 直接安装 [Modmee/modmee-character-editor](https://github.com/Modmee/modmee-character-editor/releases)，无需额外覆盖 `zh-CN.tsv` |
-| **Vice Living（罪恶城生活）** | 已合入官方正式版（[PR #31](https://github.com/pictoe/vice-living/pull/31)，`v1.24+` 原生内置 1,385 条手机 + 大世界 `lang/zh-CN.txt`） | 直接安装 [pictoe/vice-living](https://github.com/pictoe/vice-living/releases)，自动跟随中文 Windows（也可在手机房产置业底部切换语言） |
+| **Vice Living（罪恶城生活）** | 已合入官方正式版（[PR #31](https://github.com/pictoe/vice-living/pull/31)，`v1.24+` 原生内置 1,754 条手机 + 大世界 `lang/zh-CN.txt`） | 直接安装 [pictoe/vice-living](https://github.com/pictoe/vice-living/releases)，自动跟随中文 Windows（也可在手机房产置业底部切换语言） |
+| **VISF-VISE-Port（亲密互动框架，18+）** | 上游自 `v1.2.5` / `v1.2.6` 起已原生内置 1,116 条简体中文、中文字体与中文换行（原独立汉化仓库 [VISF-VISE-Port-ZH-CN](https://github.com/Feng-hua-A/VISF-VISE-Port-ZH-CN) 已归档） | 直接安装 [froudump/VISF-VISE-Port](https://git.gtahub.st/froudump/VISF-VISE-Port/releases) 最新版，默认 `System` 自动跟随中文 Windows |
 | **Native Quit（暂停菜单直接退出）** | 官方自带简体中文（现 `v0.5.1`） | 安装 [0xAuro/NativeQuit](https://github.com/0xAuro/NativeQuit/releases)，在 `plugins/NativeQuit.ini` 中设 `language = zh` 或 `auto` |
 | **Enhanced Gore（增强血腥/断肢）** | 官方自带繁体中文（现 `v1.5.0`；简体中文 [PR #3](https://github.com/ChuangHoward902/gta6-enhanced-gore/pull/3) 已提交待合入） | 安装 [ChuangHoward902/gta6-enhanced-gore](https://github.com/ChuangHoward902/gta6-enhanced-gore/releases)，`EnhancedGore.ini` 中设 `language=zh-TW`；若出现乱码/模糊请确认 `vise.ini` 中 `frame_gen_compat = auto` |
 | **GameSub Overlay（警用通讯/电台/歌词实时字幕）** | 官方自带简体中文界面与双语字幕 | 直接安装 [jimokulou2-ops/gamesub-overlay](https://github.com/jimokulou2-ops/gamesub-overlay/releases) |
