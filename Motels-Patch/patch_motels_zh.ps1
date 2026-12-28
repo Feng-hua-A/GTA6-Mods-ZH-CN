@@ -16,6 +16,22 @@ function Resolve-Target([string]$PathArg, [string]$DefaultName, [string[]]$Candi
     return (Resolve-Path $inputPath).Path
 }
 
+function Find-CStringOffset([byte[]]$Buf, [byte[]]$Needle) {
+    $hits = @()
+    $limit = $Buf.Length - $Needle.Length - 1
+    for ($pos = 0; $pos -le $limit; $pos++) {
+        if ($Buf[$pos] -ne $Needle[0] -or $Buf[$pos + $Needle.Length] -ne 0) { continue }
+        $ok = $true
+        for ($j = 1; $j -lt $Needle.Length; $j++) {
+            if ($Buf[$pos + $j] -ne $Needle[$j]) { $ok = $false; break }
+        }
+        if ($ok) { $hits += $pos }
+    }
+    if ($hits.Count -eq 1) { return $hits[0] }
+    if ($hits.Count -gt 1) { throw "在二进制中找到多处匹配（$($hits.Count) 处），为安全起见中止写入。" }
+    return -1
+}
+
 $target = Resolve-Target $TargetPath "Motels.dll" @(
     ".\Motels.dll",
     ".\mods\Motels.dll",
@@ -33,43 +49,39 @@ if ($Restore) {
     exit 0
 }
 
-if (-not (Test-Path $bak)) {
-    Copy-Item $target $bak -Force
-    Write-Host "[备份] 已备份原版到: $bak" -ForegroundColor Cyan
-}
-
-$bytes = [System.IO.File]::ReadAllBytes($bak)
-$expectedSha = "1A5703112472D065D840DA705432EA20C1FDD7B044048E4D94935F515B248032"
-$actualSha = (Get-FileHash $bak -Algorithm SHA256).Hash
-if ($actualSha -ne $expectedSha) {
-    Write-Host "[警告] 文件 SHA-256 与 Motels v0.7.2 原版不完全一致，将按偏移校验安全检查..." -ForegroundColor Yellow
-}
-
-$patches = @(
-    @{ Off = 0x5bc9f; Orig = "Unlock Room";         Zh = "开房门" },
-    @{ Off = 0x5bcab; Orig = "Rent Room (`$%d)";    Zh = "租房 (`$%d)" },
-    @{ Off = 0x5bcbb; Orig = "Rent Room (Free)";    Zh = "租房 (免费)" },
-    @{ Off = 0x5bd1f; Orig = "Not Enough Money";    Zh = "余额不足" },
-    @{ Off = 0x5bd55; Orig = "Payment Unavailable"; Zh = "暂无法支付" },
-    @{ Off = 0x5bda5; Orig = "Payment Unclear";     Zh = "支付异常" }
-)
-
 $latin1 = [System.Text.Encoding]::GetEncoding("ISO-8859-1")
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 
+# Auto-refresh backup when user drops in a newer upstream Motels.dll
+$curBytes = [System.IO.File]::ReadAllBytes($target)
+$probe = $latin1.GetBytes("Unlock Room")
+$hasEn = (Find-CStringOffset $curBytes $probe) -ge 0
+
+if (-not (Test-Path $bak)) {
+    Copy-Item $target $bak -Force
+    Write-Host "[备份] 已备份原版到: $bak" -ForegroundColor Cyan
+} elseif ($hasEn) {
+    Copy-Item $target $bak -Force
+    Write-Host "[更新备份] 检测到上游新版原文件，已刷新备份: $bak" -ForegroundColor Cyan
+}
+
+$bytes = [System.IO.File]::ReadAllBytes($bak)
+
+$patches = @(
+    @{ Orig = "Unlock Room";         Zh = "开房门" },
+    @{ Orig = "Rent Room (`$%d)";    Zh = "租房 (`$%d)" },
+    @{ Orig = "Rent Room (Free)";    Zh = "租房 (免费)" },
+    @{ Orig = "Not Enough Money";    Zh = "余额不足" },
+    @{ Orig = "Payment Unavailable"; Zh = "暂无法支付" },
+    @{ Orig = "Payment Unclear";     Zh = "支付异常" }
+)
+
+$applied = 0
 foreach ($p in $patches) {
     $origBytes = $latin1.GetBytes($p.Orig)
-    $off = $p.Off
-    if ($off + $origBytes.Length -ge $bytes.Length) {
-        throw "文件长度不匹配，可能不是 Leonida Motels v0.7.2。"
-    }
-    for ($i = 0; $i -lt $origBytes.Length; $i++) {
-        if ($bytes[$off + $i] -ne $origBytes[$i]) {
-            throw ("偏移 0x{0:X} 处文本不匹配（期望 '{1}'），已中止以防损坏文件！" -f $off, $p.Orig)
-        }
-    }
-    if ($bytes[$off + $origBytes.Length] -ne 0) {
-        throw ("偏移 0x{0:X} 处缺少结束符，已中止！" -f $off)
+    $off = Find-CStringOffset $bytes $origBytes
+    if ($off -lt 0) {
+        throw ("未找到原版文本 '{0}'，请确认目标文件为原版 Leonida Motels 的 Motels.dll。" -f $p.Orig)
     }
     $zhBytes = $utf8.GetBytes($p.Zh)
     if ($zhBytes.Length -gt $origBytes.Length) {
@@ -79,10 +91,11 @@ foreach ($p in $patches) {
     for ($i = $zhBytes.Length; $i -le $origBytes.Length; $i++) {
         $bytes[$off + $i] = 0
     }
+    $applied++
 }
 
 [System.IO.File]::WriteAllBytes($target, $bytes)
 $newSha = (Get-FileHash $target -Algorithm SHA256).Hash
-Write-Host "[成功] Leonida Motels v0.7.2 已完成简体中文汉化（共 $($patches.Count) 条）！" -ForegroundColor Green
+Write-Host "[成功] Leonida Motels 已完成跨版本简体中文汉化（共 $applied 条）！" -ForegroundColor Green
 Write-Host "       文件: $target"
 Write-Host "       SHA-256: $newSha"
