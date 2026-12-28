@@ -1,0 +1,96 @@
+{
+  "mod_name": "No Honor（取消善恶值）",
+  "upstream": "https://github.com/noburuboer/gta6-no-honor",
+  "tested_version": "v1.1.0 - v1.1.1+",
+  "target_name": "no_honor.luau",
+  "marker": "取消善恶值",
+  "candidates": [
+    ".\\no_honor.luau",
+    ".\\scripts\\no_honor.luau",
+    "E:\\Game\\VODKA\\scripts\\no_honor.luau",
+    "C:\\VODKA\\scripts\\no_honor.luau",
+    "D:\\VODKA\\scripts\\no_honor.luau"
+  ],
+  "replacements": [
+    {
+      "orig": "local MOD = if NO_HONOR then \"No Honor\" else \"Honor Editor\"",
+      "zh": "local MOD = if NO_HONOR then \"取消善恶值\" else \"善恶值编辑器\""
+    },
+    {
+      "orig": "\t{ id = \"professional\", name = \"Professional\", score = 4, breaks = 0 },",
+      "zh": "\t{ id = \"professional\", name = \"专业型\", score = 4, breaks = 0 },"
+    },
+    {
+      "orig": "\t{ id = \"hardened\", name = \"Hardened\", score = -25, breaks = 0 },",
+      "zh": "\t{ id = \"hardened\", name = \"老练型\", score = -25, breaks = 0 },"
+    },
+    {
+      "orig": "\t{ id = \"violent\", name = \"Violent\", score = -55, breaks = 0 },",
+      "zh": "\t{ id = \"violent\", name = \"暴力型\", score = -55, breaks = 0 },"
+    },
+    {
+      "orig": "\t{ id = \"psycho\", name = \"Psycho\", score = -85, breaks = 0 },",
+      "zh": "\t{ id = \"psycho\", name = \"狂躁型\", score = -85, breaks = 0 },"
+    },
+    {
+      "orig": "\t{ id = \"irredeemable\", name = \"Irredeemable\", score = -100, breaks = 3 },",
+      "zh": "\t{ id = \"irredeemable\", name = \"无可救药\", score = -100, breaks = 3 },"
+    },
+    {
+      "orig": "local LEVEL_NAMES: { [number]: string } = { [7] = \"Professional\", [5] = \"Hardened\", [4] = \"Violent\", [2] = \"Psycho\" }",
+      "zh": "local LEVEL_NAMES: { [number]: string } = { [7] = \"专业型\", [5] = \"老练型\", [4] = \"暴力型\", [2] = \"狂躁型\" }"
+    },
+    {
+      "orig": "local jason = character(\"jason\", \"Jason\", vise.joaat(\"jason\"))",
+      "zh": "local jason = character(\"jason\", \"杰森\", vise.joaat(\"jason\"))"
+    },
+    {
+      "orig": "local lucia = character(\"lucia\", \"Lucia\", vise.joaat(\"lucia\"))",
+      "zh": "local lucia = character(\"lucia\", \"露西亚\", vise.joaat(\"lucia\"))"
+    },
+    {
+      "orig": "\t\treturn \"Game's own\"",
+      "zh": "\t\treturn \"跟随游戏默认\""
+    },
+    {
+      "orig": "\t\treturn \"test score \" .. score_text(c.test_score)",
+      "zh": "\t\treturn \"测试分数 \" .. score_text(c.test_score)"
+    },
+    {
+      "orig": "\t\treturn \"Irredeemable\"",
+      "zh": "\t\treturn \"无可救药\""
+    },
+    {
+      "orig": "\treturn name or (\"level \" .. tostring(l))",
+      "zh": "\treturn name or (\"等级 \" .. tostring(l))"
+    },
+    {
+      "orig": "\t\treturn c.name .. \": no profile\"",
+      "zh": "\t\treturn c.name .. \"：暂无档案\""
+    },
+    {
+      "orig": "\treturn string.format(\"%s: %s (score %s, breaking points %s; %s)\", c.name, shown(l, b), score_text(s), tostring(b), choice_name(c))",
+      "zh": "\treturn string.format(\"%s：%s（分数 %s，破防点 %s；锁定：%s）\", c.name, shown(l, b), score_text(s), tostring(b), choice_name(c))"
+    },
+    {
+      "orig": "\t\t\tpage = bridge:add_menu(\"no_honor\", \"No Honor\",",
+      "zh": "\t\t\tpage = bridge:add_menu(\"no_honor\", \"取消善恶值 (No Honor)\","
+    },
+    {
+      "orig": "\t\t\t\t\"Jason and Lucia always have the Professional criminal profile. Killing never changes it.\")",
+      "zh": "\t\t\t\t\"杰森与露西亚永久锁定在最高档“专业型”犯罪档案，杀人或违规不会降低善恶值，破防点自动清零。\")"
+    },
+    {
+      "orig": "\t\t\tpage:add_toggle(\"enabled\", \"Keep both Professional\", \"Off: the game's own criminal profile again, from where it is.\", on, function(value: boolean)",
+      "zh": "\t\t\tpage:add_toggle(\"enabled\", \"永久锁定双方为专业型\", \"关闭后恢复游戏原版善恶值系统（从当前分数继续计算）。\", on, function(value: boolean)"
+    },
+    {
+      "orig": "\t\tpage:add_action(\"show\", \"Show the profiles\", \"Score, level and breaking points of both (also in vise.log).\", function()",
+      "zh": "\t\tpage:add_action(\"show\", \"查看当前善恶档案\", \"显示杰森与露西亚当前的档位、分数与破防点（同时写入 vise.log）。\", function()"
+    },
+    {
+      "orig": "\t\t\tnotice(MOD, \"Jason and Lucia stay Professional. VISE Menu (Insert or F4) > Extensions & Custom Menus to switch it off.\", 6)",
+      "zh": "\t\t\tnotice(\"取消善恶值\", \"已开启：杰森与露西亚永久锁定专业型（按 F4/Insert > 扩展菜单可开关）。\", 6)"
+    }
+  ]
+}

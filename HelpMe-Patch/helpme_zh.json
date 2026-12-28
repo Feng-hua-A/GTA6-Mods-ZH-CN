@@ -1,0 +1,132 @@
+{
+  "mod_name": "Help Me!（911 报警/急救/消防/拖车）",
+  "upstream": "https://github.com/keiranross/HelpMe",
+  "tested_version": "v1.1.0+",
+  "target_name": "helpme.luau",
+  "marker": "紧急救援",
+  "candidates": [
+    ".\\helpme.luau",
+    ".\\scripts\\helpme.luau",
+    "E:\\Game\\VODKA\\scripts\\helpme.luau",
+    "C:\\VODKA\\scripts\\helpme.luau",
+    "D:\\VODKA\\scripts\\helpme.luau"
+  ],
+  "replacements": [
+    {
+      "orig": "\t{ key = \"police\", label = \"Police\", detail = \"Law enforcement\", car = \"0xBF0A70C52349C98F\", preset = 0x2CA274DE,",
+      "zh": "\t{ key = \"police\", label = \"警察\", detail = \"警方出警\", car = \"0xBF0A70C52349C98F\", preset = 0x2CA274DE,"
+    },
+    {
+      "orig": "\t\tcrew = OFFICERS, seats = { -1, 0 }, line = \"police\", done = \"Police are on the way to your location. Stay where you are.\" },",
+      "zh": "\t\tcrew = OFFICERS, seats = { -1, 0 }, line = \"police\", done = \"警方正在赶往你的位置，请留在原地。\" },"
+    },
+    {
+      "orig": "\t{ key = \"fire\", label = \"Fire\", detail = \"Fire department\", car = \"0x9F174535F0776A5B\", preset = 0xC924537C,",
+      "zh": "\t{ key = \"fire\", label = \"消防\", detail = \"消防救援\", car = \"0x9F174535F0776A5B\", preset = 0xC924537C,"
+    },
+    {
+      "orig": "\t\tcrew = FIREFIGHTERS, seats = { -1, 0 }, line = \"fire\", done = \"The fire department is on the way. Get somewhere safe.\" },",
+      "zh": "\t\tcrew = FIREFIGHTERS, seats = { -1, 0 }, line = \"fire\", done = \"消防部门正在赶来，请转移到安全地带。\" },"
+    },
+    {
+      "orig": "\t{ key = \"ems\", label = \"Ambulance\", detail = \"Medical\", car = \"0x3B0670BEA7102573\", preset = 0x7F996E99,",
+      "zh": "\t{ key = \"ems\", label = \"救护车\", detail = \"医疗急救\", car = \"0x3B0670BEA7102573\", preset = 0x7F996E99,"
+    },
+    {
+      "orig": "\t\tcrew = EMTS, seats = { -1, 0 }, line = \"ems\", done = \"An ambulance is on the way to you. Help is coming.\" },",
+      "zh": "\t\tcrew = EMTS, seats = { -1, 0 }, line = \"ems\", done = \"救护车正在赶来，救援马上就到。\" },"
+    },
+    {
+      "orig": "local TOW_SVC: Service = { key = \"tow\", label = \"Tow truck\", detail = \"Roadside recovery\", car = TOWTRUCK, preset = 0xFFBA5E01,",
+      "zh": "local TOW_SVC: Service = { key = \"tow\", label = \"拖车\", detail = \"道路救援拖车\", car = TOWTRUCK, preset = 0xFFBA5E01,"
+    },
+    {
+      "orig": "\t\tlocal id, err = g.phone_contact_add(\"911\", \"Emergency services\")",
+      "zh": "\t\tlocal id, err = g.phone_contact_add(\"911\", \"紧急救援\")"
+    },
+    {
+      "orig": "\t{ hash = 0xBF03BCA5, text = \"Police\" }, -- SETTINGSAPP_WALLPAPER",
+      "zh": "\t{ hash = 0xBF03BCA5, text = \"警察\" }, -- SETTINGSAPP_WALLPAPER"
+    },
+    {
+      "orig": "\t{ hash = 0x26806143, text = \"Fire\" }, -- SETTINGSAPP_RINGTONE",
+      "zh": "\t{ hash = 0x26806143, text = \"消防\" }, -- SETTINGSAPP_RINGTONE"
+    },
+    {
+      "orig": "\t\t\tlocal ok, err = g.text_set(AMBULANCE_WORD, \"Ambulance\")",
+      "zh": "\t\t\tlocal ok, err = g.text_set(AMBULANCE_WORD, \"救护车\")"
+    },
+    {
+      "orig": "\t\t\tlocal name = if svc.key == \"ems\" then \"EMS\" else svc.label -- short: the line holds ~20 letters",
+      "zh": "\t\t\tlocal name = if svc.key == \"ems\" then \"急救\" else svc.label -- short: the line holds ~20 letters"
+    },
+    {
+      "orig": "\t\t\tlocal words = name .. \": on the way\"",
+      "zh": "\t\t\tlocal words = name .. \"：正在赶来\""
+    },
+    {
+      "orig": "\t\t\t\twords = \"Choose a service\"",
+      "zh": "\t\t\t\twords = \"请选择紧急服务\""
+    },
+    {
+      "orig": "\t\t\t\twords = name .. \": already sent\"",
+      "zh": "\t\t\t\twords = name .. \"：已在途中\""
+    },
+    {
+      "orig": "\t\t\t\t\twords = string.format(\"%s: out in %d s\", name, math.ceil((u.ready_at :: number) - clock))",
+      "zh": "\t\t\t\t\twords = string.format(\"%s：%d秒后出发\", name, math.ceil((u.ready_at :: number) - clock))"
+    },
+    {
+      "orig": "\t\t\t\t\twords = name .. \": dispatching\"",
+      "zh": "\t\t\t\t\twords = name .. \"：调度出警中\""
+    },
+    {
+      "orig": "\t\t\t\t\t\twords = string.format(\"%s: %d m away\", name,",
+      "zh": "\t\t\t\t\t\twords = string.format(\"%s：距您 %d 米\", name,"
+    },
+    {
+      "orig": "\t\t\t\t\twords = name .. \": \" .. (u.doing or \"on scene\")",
+      "zh": "\t\t\t\t\twords = name .. \"：现场处置中\""
+    },
+    {
+      "orig": "\t\t\t\t\twords = name .. \": \" .. (if u.doing == \"all quiet\" then \"all quiet\" else \"leaving\")",
+      "zh": "\t\t\t\t\twords = name .. \"：\" .. (if u.doing == \"all quiet\" then \"现场平安\" else \"正在撤离\")"
+    },
+    {
+      "orig": "\t\tlocal id, err = g.phone_contact_add(\"Tow Truck\", \"Roadside recovery\")",
+      "zh": "\t\tlocal id, err = g.phone_contact_add(\"拖车服务\", \"道路救援拖车\")"
+    },
+    {
+      "orig": "\t\tcenter(0.36 + lv * 1.5, if call_state == \"ended\" then \"Call ended\" else \"Calling\" .. dots, 0.75, 0.78, 0.85, fade)",
+      "zh": "\t\tcenter(0.36 + lv * 1.5, if call_state == \"ended\" then \"通话已结束\" else \"正在呼叫\" .. dots, 0.75, 0.78, 0.85, fade)"
+    },
+    {
+      "orig": "\t\tcenter(0.08 + lv * 1.4, if call_state == \"ended\" then \"Call ended\" else \"Connected  \" .. timer, 0.55, 0.85, 0.6, fade)",
+      "zh": "\t\tcenter(0.08 + lv * 1.4, if call_state == \"ended\" then \"通话已结束\" else \"已接通  \" .. timer, 0.55, 0.85, 0.6, fade)"
+    },
+    {
+      "orig": "\t\t\tlocal q = wrap(\"911, what's your emergency?\", sw * 0.8)",
+      "zh": "\t\t\tlocal q = wrap(\"911，请问您遇到什么紧急情况？\", sw * 0.8)"
+    },
+    {
+      "orig": "\t\t\t\tlocal label = if svc ~= nil then svc.label else \"Hang up\"",
+      "zh": "\t\t\t\tlocal label = if svc ~= nil then svc.label else \"挂断\""
+    },
+    {
+      "orig": "\t\t\t\telse \"Those units are already on their way to you.\"",
+      "zh": "\t\t\t\telse \"救援单位已经在赶来的路上了。\""
+    },
+    {
+      "orig": "\tcenter(0.86, \"End\", 1, 1, 1, fade)",
+      "zh": "\tcenter(0.86, \"挂断\", 1, 1, 1, fade)"
+    },
+    {
+      "orig": "\t\tthen (if pad then \"A Select    B Hang up\" else \"Enter Select    R Hang up\")",
+      "zh": "\t\tthen (if pad then \"A 选择    B 挂断\" else \"Enter 选择    R 挂断\")"
+    },
+    {
+      "orig": "\t\telse (if pad then \"B Hang up\" else \"R Hang up\")",
+      "zh": "\t\telse (if pad then \"B 挂断\" else \"R 挂断\")"
+    }
+  ]
+}

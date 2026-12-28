@@ -1,0 +1,1080 @@
+{
+  "mod_name": "Leonida Films（列奥尼达影业）",
+  "upstream": "LibertyCity / kziox",
+  "tested_version": "v1.4+",
+  "target_name": "leonida_films.luau",
+  "marker": "列奥尼达影业",
+  "candidates": [
+    ".\\leonida_films.luau",
+    ".\\scripts\\leonida_films.luau",
+    "E:\\Game\\VODKA\\scripts\\leonida_films.luau",
+    "C:\\VODKA\\scripts\\leonida_films.luau",
+    "D:\\VODKA\\scripts\\leonida_films.luau"
+  ],
+  "replacements": [
+    {
+      "orig": "    return if v >= 4 then \"Loves you\" elseif v >= 2 then \"Likes you\" elseif v >= 0 then \"Neutral\" elseif v >= -1 then \"Annoyed\" else \"Angry\"\nend\n\nlocal TITLES = { { 0, \"Unknown\" }, { 10, \"Newcomer\" }, { 30, \"Rising star\" }, { 55, \"Headliner\" }, { 80, \"Superstar\" } }",
+      "zh": "    return if v >= 4 then \"非常满意\" elseif v >= 2 then \"满意\" elseif v >= 0 then \"中立\" elseif v >= -1 then \"不满\" else \"恼火\"\nend\n\nlocal TITLES = { { 0, \"籍籍无名\" }, { 10, \"初出茅庐\" }, { 30, \"人气新星\" }, { 55, \"当红主演\" }, { 80, \"超级巨星\" } }"
+    },
+    {
+      "orig": "    local t = \"Unknown\"",
+      "zh": "    local t = \"籍籍无名\""
+    },
+    {
+      "orig": "    { name = \"Neon Keys Media\", min_fame = 0, base = 1200, set = { place = \"Steamy Studios\", x = -1247.7, y = 1.05, z = 2.62, lx = -1248.9, ly = 1.0, lz = 2.62 } },",
+      "zh": "    { name = \"Neon Keys Media\", min_fame = 0, base = 1200, set = { place = \"热雾摄影棚\", x = -1247.7, y = 1.05, z = 2.62, lx = -1248.9, ly = 1.0, lz = 2.62 } },"
+    },
+    {
+      "orig": "    { name = \"Sunset Strip Studios\", min_fame = 10, base = 2000, set = { place = \"Jet Set Photography\", x = -1675.4, y = 255.6, z = 3.57, lx = -1674.2, ly = 256.6, lz = 3.57 } },",
+      "zh": "    { name = \"Sunset Strip Studios\", min_fame = 10, base = 2000, set = { place = \"名流摄影工作室\", x = -1675.4, y = 255.6, z = 3.57, lx = -1674.2, ly = 256.6, lz = 3.57 } },"
+    },
+    {
+      "orig": "    { name = \"Velvet Palm Pictures\", min_fame = 30, base = 3500, set = { place = \"Velvet Palm Motel\", x = -1136.2, y = -965.8, z = 5.31, lx = -1134.6, ly = -965.8, lz = 5.31 } },",
+      "zh": "    { name = \"Velvet Palm Pictures\", min_fame = 30, base = 3500, set = { place = \"天鹅绒棕榈汽车旅馆\", x = -1136.2, y = -965.8, z = 5.31, lx = -1134.6, ly = -965.8, lz = 5.31 } },"
+    },
+    {
+      "orig": "    { name = \"Starlight Features\", min_fame = 55, base = 6000, set = { place = \"Cecilia's Mansion\", x = -1418.9, y = 3362.4, z = 33.72, lx = -1418.9, ly = 3363.9, lz = 33.72 } },",
+      "zh": "    { name = \"Starlight Features\", min_fame = 55, base = 6000, set = { place = \"塞西莉亚豪宅\", x = -1418.9, y = 3362.4, z = 33.72, lx = -1418.9, ly = 3363.9, lz = 33.72 } },"
+    },
+    {
+      "orig": "    { name = \"Golden Coast Premium\", min_fame = 80, base = 10000, set = { place = \"Pegassi Penthouse\", x = -14.7, y = -921.9, z = 184.37, lx = -13.1, ly = -921.9, lz = 184.37 } },",
+      "zh": "    { name = \"Golden Coast Premium\", min_fame = 80, base = 10000, set = { place = \"佩嘉西顶层公寓\", x = -14.7, y = -921.9, z = 184.37, lx = -13.1, ly = -921.9, lz = 184.37 } },"
+    },
+    {
+      "orig": "local SHOOTS = { \"romance scene\", \"beach house feature\", \"hotel suite shoot\", \"late-night special\",\n    \"pool party feature\", \"behind-the-scenes special\" }",
+      "zh": "local function studio_cn(name: string): string\n    if name == \"Neon Keys Media\" then return \"霓虹礁传媒\"\n    elseif name == \"Sunset Strip Studios\" then return \"日落大道制片厂\"\n    elseif name == \"Velvet Palm Pictures\" then return \"天鹅绒棕榈影业\"\n    elseif name == \"Starlight Features\" then return \"星光影业\"\n    elseif name == \"Golden Coast Premium\" then return \"黄金海岸臻选\"\n    end\n    return name\nend\nlocal SHOOTS = { \"浪漫对手戏\", \"海滨别墅特辑\", \"酒店套房拍摄\", \"深夜特别篇\",\n    \"泳池派对特辑\", \"幕后花絮特辑\" }"
+    },
+    {
+      "orig": "    return if b <= -2 then \"Angry with you\" elseif b < 0 then \"Cool\" elseif b == 0 then \"New to you\" elseif b < 3 then \"Friendly\" elseif b < 5 then \"Great together\" else \"Inseparable\"",
+      "zh": "    return if b <= -2 then \"对你很生气\" elseif b < 0 then \"有些冷淡\" elseif b == 0 then \"初次合作\" elseif b < 3 then \"关系友好\" elseif b < 5 then \"默契十足\" else \"形影不离\""
+    },
+    {
+      "orig": "        pcall(GameUI.hint, \"LEONIDA FILMS\", text, seconds or 7)",
+      "zh": "        pcall(GameUI.hint, \"列奥尼达影业\", text, seconds or 7)"
+    },
+    {
+      "orig": "local SU: any = { got = nil, key = { quick_start = \"F8\", pad_quick_start = \"L1 + D-pad Up\" } }",
+      "zh": "local SU: any = { got = nil, key = { quick_start = \"F8\", pad_quick_start = \"L1 + 十字键上\" } }"
+    },
+    {
+      "orig": "    if k ~= nil and p ~= nil then return k .. \" on keyboard, \" .. p .. \" on controller\" end",
+      "zh": "    if k ~= nil and p ~= nil then return \"键盘按 \" .. k .. \"，手柄按 \" .. p end"
+    },
+    {
+      "orig": "    return k or p or \"no key is set, see Keys in the app\"",
+      "zh": "    return k or p or \"未设置按键，请在应用内查看按键设置\""
+    },
+    {
+      "orig": "        own[n[1]] = { place = \"Your own room\", x = n[2], y = n[3], z = n[4], lx = n[5], ly = n[6], lz = n[7] }",
+      "zh": "        own[n[1]] = { place = \"自选房间\", x = n[2], y = n[3], z = n[4], lx = n[5], ly = n[6], lz = n[7] }"
+    },
+    {
+      "orig": "    if me == nil then return \"Not now\" end",
+      "zh": "    if me == nil then return \"现在不行\" end"
+    },
+    {
+      "orig": "    if not on_foot(me) then return \"Get out of the car first\" end",
+      "zh": "    if not on_foot(me) then return \"请先下车\" end"
+    },
+    {
+      "orig": "    if not ok then return \"Not now\" end",
+      "zh": "    if not ok then return \"现在不行\" end"
+    },
+    {
+      "orig": "    if id == 0 then return \"Go inside a building first\" end",
+      "zh": "    if id == 0 then return \"请先进入室内\" end"
+    },
+    {
+      "orig": "    if not (okf and type(fx) == \"number\" and type(fy) == \"number\") then return \"Not now\" end",
+      "zh": "    if not (okf and type(fx) == \"number\" and type(fy) == \"number\") then return \"现在不行\" end"
+    },
+    {
+      "orig": "    if mine == nil or theirs == nil or math.abs(mine - theirs) > 0.3 then return \"Face a clear, flat spot\" end",
+      "zh": "    if mine == nil or theirs == nil or math.abs(mine - theirs) > 0.3 then return \"请面向开阔平坦的地面\" end"
+    },
+    {
+      "orig": "    own[si] = { place = \"Your own room\", x = cx, y = cy, z = z + (theirs - mine), lx = x, ly = y, lz = z }",
+      "zh": "    own[si] = { place = \"自选房间\", x = cx, y = cy, z = z + (theirs - mine), lx = x, ly = y, lz = z }"
+    },
+    {
+      "orig": "    return STUDIOS[si].name .. \" films here now\"",
+      "zh": "    return studio_cn(STUDIOS[si].name) .. \" 现已在此取景\""
+    },
+    {
+      "orig": "    if not on_foot(me) then notify(\"Get out of the car first.\", 4) return false end",
+      "zh": "    if not on_foot(me) then notify(\"请先下车。\", 4) return false end"
+    },
+    {
+      "orig": "    local text = if on_star then name else name .. \", \" .. j.offer.studio.name",
+      "zh": "    local text = if on_star then name else name .. \"，\" .. studio_cn(j.offer.studio.name)"
+    },
+    {
+      "orig": "        notify(\"The studio isn't open right now. Try again in a minute, or cancel in the app.\", 6)",
+      "zh": "        notify(\"片场暂未开放。请稍后再试，或在应用中取消通告。\", 6)"
+    },
+    {
+      "orig": "        notify(\"You already have a shoot booked. Open the app to cancel it first.\", 5)",
+      "zh": "        notify(\"你已有预约的拍摄任务，请先在应用中取消。\", 5)"
+    },
+    {
+      "orig": "    notify(string.format(\"Booked: %s, %s with %s, %s. The studio is on your map: %s.\", o.studio.name, o.shoot, o.costar.name, money(o.pay), q.place), 7)",
+      "zh": "    notify(string.format(\"已接单：%s，与 %s 拍摄%s，片酬 %s。片场位置已标在地图上：%s。\", studio_cn(o.studio.name), o.costar.name, o.shoot, money(o.pay), q.place), 7)"
+    },
+    {
+      "orig": "            notify(\"New co-star for your shoot: \" .. j.offer.costar.name .. \".\", 5)",
+      "zh": "            notify(\"本次拍摄已更换搭档：\" .. j.offer.costar.name .. \"。\", 5)"
+    },
+    {
+      "orig": "            extra = string.format(\" Contract finished: %s bonus!\", money(bonus))",
+      "zh": "            extra = string.format(\" 合约完成：获得 %s 奖金！\", money(bonus))"
+    },
+    {
+      "orig": "    table.insert(history, 1, { j.offer.shoot .. \" with \" .. j.offer.costar.name, j.offer.studio.name, pay, if take >= 1 and j.stages >= 4 then \"Perfect\" elseif good then \"Good\" else \"Short\" })",
+      "zh": "    table.insert(history, 1, { \"与 \" .. j.offer.costar.name .. \" 拍摄\" .. j.offer.shoot, j.offer.studio.name, pay, if take >= 1 and j.stages >= 4 then \"完美\" elseif good then \"不错\" else \"偏短\" })"
+    },
+    {
+      "orig": "    local rating = if take >= 1 and j.stages >= 4 then \"\\\"That's a wrap - perfect!\\\"\"",
+      "zh": "    local rating = if take >= 1 and j.stages >= 4 then \"“杀青——太完美了！”\""
+    },
+    {
+      "orig": "        elseif take >= 0.75 then \"\\\"Good take, we can use that.\\\"\"",
+      "zh": "        elseif take >= 0.75 then \"“这条不错，可以用。”\""
+    },
+    {
+      "orig": "        else \"\\\"Short, but it'll do.\\\"\"",
+      "zh": "        else \"“虽然短了点，但也够用了。”\""
+    },
+    {
+      "orig": "    if extra_take then extra ..= \" The extra 30 seconds paid 25% more.\" end",
+      "zh": "    if extra_take then extra ..= \" 多拍的 30 秒额外加薪 25%。\" end"
+    },
+    {
+      "orig": "    if AW.feeling(j.offer.ci) ~= was then extra ..= string.format(\" %s: %s.\", j.offer.costar.name, string.lower(AW.feeling(j.offer.ci))) end",
+      "zh": "    if AW.feeling(j.offer.ci) ~= was then extra ..= string.format(\" %s：%s。\", j.offer.costar.name, string.lower(AW.feeling(j.offer.ci))) end"
+    },
+    {
+      "orig": "    if x.film ~= nil then extra ..= \" Your film is called \" .. x.film .. \".\" end",
+      "zh": "    if x.film ~= nil then extra ..= \" 你的作品名为《\" .. x.film .. \"》。\" end"
+    },
+    {
+      "orig": "    notify(string.format(\"%s %s paid you %s%s. Fame +%d (%s).%s\", rating, j.offer.studio.name, money(pay),",
+      "zh": "    notify(string.format(\"%s %s 向你支付了 %s%s。名气 +%d（%s）。%s\", rating, studio_cn(j.offer.studio.name), money(pay),"
+    },
+    {
+      "orig": "        if paid then \"\" else \" (payment failed - see log)\", gain, fame_title(), extra), 8)",
+      "zh": "        if paid then \"\" else \"（付款失败——请查看日志）\", gain, fame_title(), extra), 8)"
+    },
+    {
+      "orig": "                if warp_to(land, j.x, j.y) then notify(\"The crew lets you in.\", 3) end",
+      "zh": "                if warp_to(land, j.x, j.y) then notify(\"工作人员放你进去了。\", 3) end"
+    },
+    {
+      "orig": "            notify(\"You're at the studio. Get out of the car and the crew lets you in.\", 5)",
+      "zh": "            notify(\"已到达片场，下车后工作人员会放你进去。\", 5)"
+    },
+    {
+      "orig": "            if x.late == nil then x.late = 25 notify(string.format(\"Director: \\\"%s is stuck in traffic. Half a minute! I'll add 10%% for the wait.\\\"\", j.offer.costar.name), 7) end",
+      "zh": "            if x.late == nil then x.late = 25 notify(string.format(\"导演：“%s 堵在路上了，稍等半分钟！等人的时间我给你加 10%% 补贴。”\", j.offer.costar.name), 7) end"
+    },
+    {
+      "orig": "            notify(\"The shoot fell through - the co-star never showed. No harm done.\", 5)",
+      "zh": "            notify(\"拍摄取消——搭档没来，不算你违约。\", 5)"
+    },
+    {
+      "orig": "                notify(\"Your co-star can't make it. The shoot is off, no harm done.\", 5)",
+      "zh": "                notify(\"搭档临时来不了了，拍摄取消，不算你违约。\", 5)"
+    },
+    {
+      "orig": "                notify(\"VISF isn't ready\" .. (if bad ~= nil then \": \" .. bad.short else \"\") .. \". Open Leonida Films > Shoot > Setup check.\", 10)\n            end\n            notify(string.format(\"Director: \\\"Places! Meet %s. Stand right next to them, then start the scene (%s).\\\"\",",
+      "zh": "                notify(\"VISF 尚未就绪\" .. (if bad ~= nil then \"：\" .. bad.short else \"\") .. \"。请打开 列奥尼达影业 > 拍摄 > 环境检测。\", 10)\n            end\n            notify(string.format(\"导演：“各就各位！这是你的搭档 %s。站到对方身旁即可开拍（%s）。”\","
+    },
+    {
+      "orig": "            if (j :: any).boss <= 0 then (j :: any).boss = nil notify(\"Director: \\\"The producer is watching today. Variety pays double!\\\"\", 6) end",
+      "zh": "            if (j :: any).boss <= 0 then (j :: any).boss = nil notify(\"导演：“制片人今天在现场盯着，多换花样双倍加薪！”\", 6) end"
+    },
+    {
+      "orig": "            notify(string.format(\"Director: \\\"...and ACTION! I need %s of this.\\\"\", mmss(j.offer.len)), 5)",
+      "zh": "            notify(string.format(\"导演：“……开拍！我需要拍满 %s。”\", mmss(j.offer.len)), 5)"
+    },
+    {
+      "orig": "                notify(\"Director: \\\"Good, keep rolling!\\\"\", 3)",
+      "zh": "                notify(\"导演：“不错，继续拍！”\", 3)"
+    },
+    {
+      "orig": "            if passed(len) then notify(if x.twist == \"more\" then \"Director: \\\"Got it! But I love this. 30 more seconds and I add 25%.\\\"\" else \"Director: \\\"Got it! Finish whenever you like.\\\"\", 7)",
+      "zh": "            if passed(len) then notify(if x.twist == \"more\" then \"导演：“素材够了！不过状态太好了，再多拍 30 秒给你加 25%！”\" else \"导演：“素材够了！随时可以收工。”\", 7)"
+    },
+    {
+      "orig": "            elseif x.twist == \"more\" and passed(len + 30) then notify(\"Director: \\\"THAT's the one. Finish whenever you like.\\\"\", 6)",
+      "zh": "            elseif x.twist == \"more\" and passed(len + 30) then notify(\"导演：“就是这个感觉！随时可以收工。”\", 6)"
+    },
+    {
+      "orig": "            elseif passed(len - 15) then notify(\"Director: \\\"15 more seconds...\\\"\", 4)",
+      "zh": "            elseif passed(len - 15) then notify(\"导演：“还差 15 秒……”\", 4)"
+    },
+    {
+      "orig": "            elseif len >= 120 and passed(len / 2) then notify(\"Director: \\\"Halfway there, looking good.\\\"\", 4) end",
+      "zh": "            elseif len >= 120 and passed(len / 2) then notify(\"导演：“已经过半，表现不错。”\", 4) end"
+    },
+    {
+      "orig": "        elseif j.scene_time >= j.offer.len or d > 60 or not alive(j.costar) then\n            notify(\"Director: \\\"CUT!\\\"\", 2)",
+      "zh": "        elseif j.scene_time >= j.offer.len or d > 60 or not alive(j.costar) then\n            notify(\"导演：“卡！”\", 2)"
+    },
+    {
+      "orig": "                notify(string.format(\"Director: \\\"Wait, I still need %s! Start again or we cut here.\\\"\", mmss(j.offer.len - j.scene_time)), 7)",
+      "zh": "                notify(string.format(\"导演：“等等，我还差 %s！继续拍，否则只能到此为止了。”\", mmss(j.offer.len - j.scene_time)), 7)"
+    },
+    {
+      "orig": "                notify(\"Director: \\\"CUT!\\\"\", 2)",
+      "zh": "                notify(\"导演：“卡！”\", 2)"
+    },
+    {
+      "orig": "local PRICES = { { name = \"Free\", share = 6, subs = 1.5 }, { name = \"Standard\", share = 12, subs = 1.0 }, { name = \"Premium\", share = 26, subs = 0.6 } }",
+      "zh": "local PRICES = { { name = \"免费\", share = 6, subs = 1.5 }, { name = \"标准\", share = 12, subs = 1.0 }, { name = \"精选\", share = 26, subs = 0.6 } }"
+    },
+    {
+      "orig": "    local boost, why = 1 + math.min(1, subs / 200000), \"It's out\"",
+      "zh": "    local boost, why = 1 + math.min(1, subs / 200000), \"已发布\""
+    },
+    {
+      "orig": "    if prime() then boost *= 1.2 why = \"Out at prime time: +20% views\" end",
+      "zh": "    if prime() then boost *= 1.2 why = \"黄金时段发布：播放量 +20%\" end"
+    },
+    {
+      "orig": "        if o ~= v and o.out and o.age < 600 then boost *= 0.85 why = \"Out, but close to your last video\" break end",
+      "zh": "        if o ~= v and o.out and o.age < 600 then boost *= 0.85 why = \"已发布，但与上条视频间隔过近\" break end"
+    },
+    {
+      "orig": "                    notify(\"Afterdark: your new film is live. \" .. v.title .. \".\", 6)",
+      "zh": "                    notify(\"Afterdark：你的新片已上线：《\" .. v.title .. \"》。\", 6)"
+    },
+    {
+      "orig": "                    notify(\"Afterdark: your new film is edited. Release it in the app.\", 6)",
+      "zh": "                    notify(\"Afterdark：你的新片已剪辑完成，请在应用中手动发布。\", 6)"
+    },
+    {
+      "orig": "        if pay > 0 then notify(string.format(\"Afterdark payout: %s.\", money(pay)), 5) end",
+      "zh": "        if pay > 0 then notify(string.format(\"Afterdark 收益结算：%s。\", money(pay)), 5) end"
+    },
+    {
+      "orig": "    return string.format(\"%s wants you for a %s with %s. Pay: %s.\", o.studio.name, o.shoot, o.costar.name, money(o.pay))",
+      "zh": "    return string.format(\"%s 邀请你与 %s 拍摄%s，片酬 %s。\", studio_cn(o.studio.name), o.costar.name, o.shoot, money(o.pay))"
+    },
+    {
+      "orig": "local RIVALS = { { \"Moonlight Leonida\", 2400000, 9000 }, { \"Neon Nights TV\", 1250000, 7000 }, { \"Vice After Hours\", 640000, 5200 }, { \"Palm & Silk\", 310000, 3600 },",
+      "zh": "local RIVALS = { { \"月光列奥尼达\", 2400000, 9000 }, { \"霓虹夜电视\", 1250000, 7000 }, { \"罪城午夜场\", 640000, 5200 }, { \"棕榈与丝绸\", 310000, 3600 },"
+    },
+    {
+      "orig": "    { \"Ocean Drive Late\", 120000, 2100 }, { \"Flamingo Club\", 45000, 1100 }, { \"Motel Six Pictures\", 12000, 420 }, { \"Bayou Heat\", 2500, 120 } }",
+      "zh": "    { \"海滨大道深夜台\", 120000, 2100 }, { \"火烈鸟俱乐部\", 45000, 1100 }, { \"六号汽车旅馆影业\", 12000, 420 }, { \"河口热浪\", 2500, 120 } }"
+    },
+    {
+      "orig": "    local list = { { \"You\", subs, true } }",
+      "zh": "    local list = { { \"你\", subs, true } }"
+    },
+    {
+      "orig": "    { \"First film\", 500, function(): (number, number) return jobs_done, 1 end }, { \"10K views in total\", 1000, function() local t = 0 for _, v in videos do t += v.views end return t, 10000 end },",
+      "zh": "    { \"首部作品\", 500, function(): (number, number) return jobs_done, 1 end }, { \"累计播放破 1 万\", 1000, function() local t = 0 for _, v in videos do t += v.views end return t, 10000 end },"
+    },
+    {
+      "orig": "    { \"5 films\", 2500, function() return jobs_done, 5 end }, { \"1,000 subscribers\", 3000, function() return subs, 1000 end },",
+      "zh": "    { \"拍满 5 部作品\", 2500, function() return jobs_done, 5 end }, { \"粉丝破 1,000\", 3000, function() return subs, 1000 end },"
+    },
+    {
+      "orig": "    { \"Fame 30\", 5000, function() return fame, 30 end }, { \"15 films\", 8000, function() return jobs_done, 15 end },",
+      "zh": "    { \"名气达到 30\", 5000, function() return fame, 30 end }, { \"拍满 15 部作品\", 8000, function() return jobs_done, 15 end },"
+    },
+    {
+      "orig": "    { \"50K subscribers\", 20000, function() return subs, 50000 end }, { \"Fame 80\", 30000, function() return fame, 80 end } }",
+      "zh": "    { \"粉丝破 5 万\", 20000, function() return subs, 50000 end }, { \"名气达到 80\", 30000, function() return fame, 80 end } }"
+    },
+    {
+      "orig": "        notify(string.format(\"Career goal reached: %s. Bonus %s.\", g[1], money(g[2])), 6)",
+      "zh": "        notify(string.format(\"达成生涯目标：%s。奖励 %s。\", g[1], money(g[2])), 6)"
+    },
+    {
+      "orig": "    people[15], people[16] = { name = \"Jason\", woman = false, face = \"me15.png\" }, { name = \"Lucia\", woman = true, face = \"me16.png\" }",
+      "zh": "    people[15], people[16] = { name = \"杰森\", woman = false, face = \"me15.png\" }, { name = \"露西娅\", woman = true, face = \"me16.png\" }"
+    },
+    {
+      "orig": "    for i, s in STUDIOS do studio_names[i] = s.name end",
+      "zh": "    for i, s in STUDIOS do studio_names[i] = s.name end\n    AW._cat_cn = function(name: string): string\n        if name == \"Audience Choice\" then return \"观众选择奖\"\n        elseif name == \"Studio of the Season\" then return \"本季最佳片厂\"\n        elseif name == \"Best On-Screen Pair\" then return \"最佳银幕搭档\"\n        elseif name == \"Best Actor\" then return \"最佳男主角\"\n        elseif name == \"Best Actress\" then return \"最佳女主角\"\n        elseif name == \"Film of the Season\" then return \"本季最佳影片\"\n        end\n        return name\n    end"
+    },
+    {
+      "orig": "        local EVERY = { { 14, \"2 weeks\" }, { 30, \"Month\" }, { 182, \"Half a year\" }, { 365, \"Year\" } }",
+      "zh": "        local EVERY = { { 14, \"每 2 周\" }, { 30, \"每月\" }, { 182, \"每半年\" }, { 365, \"每年\" } }"
+    },
+    {
+      "orig": "        function AW.every_row(): any return { icon = \"clock\", label = \"A show every\", value = EVERY[every][2], go = function() every = every % #EVERY + 1 vise.storage.set(\"aw_every\", every) end } end",
+      "zh": "        function AW.every_row(): any return { icon = \"clock\", label = \"颁奖周期\", value = EVERY[every][2], go = function() every = every % #EVERY + 1 vise.storage.set(\"aw_every\", every) end } end"
+    },
+    {
+      "orig": "            if d >= 1.95 then return string.format(\"%d days\", math.ceil(d - 0.05)) end",
+      "zh": "            if d >= 1.95 then return string.format(\"%d 天\", math.ceil(d - 0.05)) end"
+    },
+    {
+      "orig": "            return if h == 1 then \"1 hour\" else h .. \" hours\"",
+      "zh": "            return if h == 1 then \"1 小时\" else h .. \" 小时\""
+    },
+    {
+      "orig": "            tell = function(t: string) notify(\"Industry news: \" .. t, 6) end, quiet = function() return scene_active or (job ~= nil and (job :: Job).phase ~= \"travel\") or AW.busy() or noms ~= nil or (Films ~= nil and Films.is_open()) or (After ~= nil and After.is_open()) end })",
+      "zh": "            tell = function(t: string) notify(\"业内动态：\" .. t, 6) end, quiet = function() return scene_active or (job ~= nil and (job :: Job).phase ~= \"travel\") or AW.busy() or noms ~= nil or (Films ~= nil and Films.is_open()) or (After ~= nil and After.is_open()) end })"
+    },
+    {
+      "orig": "        return if s >= 88 then \"Awards talk\" elseif s >= 76 then \"Strong\" elseif s >= 60 then \"Decent\" else \"Forgettable\"",
+      "zh": "        return if s >= 88 then \"冲奖热门\" elseif s >= 76 then \"口碑强劲\" elseif s >= 60 then \"中规中矩\" else \"反响平平\""
+    },
+    {
+      "orig": "        for _, c in Jury.CATS do for _, n in (noms or {})[c.id] or {} do if is_me(n) then table.insert(out, c.name) break end end end",
+      "zh": "        for _, c in Jury.CATS do for _, n in (noms or {})[c.id] or {} do if is_me(n) then table.insert(out, AW._cat_cn(c.name)) break end end end"
+    },
+    {
+      "orig": "        notify(if #mine > 0 then string.format(\"Neon Palm Awards: you're nominated! %s. The show is at the opera house, see Career.\", table.concat(mine, \", \")) else \"Neon Palm Awards: the nominees are out. You're not on the list this time, but you're invited. See Career.\", 10)",
+      "zh": "        notify(if #mine > 0 then string.format(\"霓虹棕榈奖：你获得提名！%s。颁奖礼在歌剧院举行，详情见“生涯”。\", table.concat(mine, \"、\")) else \"霓虹棕榈奖：提名名单公布。这次你未获提名，但仍受邀出席，详情见“生涯”。\", 10)"
+    },
+    {
+      "orig": "                    table.insert(won, c.name)",
+      "zh": "                    table.insert(won, AW._cat_cn(c.name))"
+    },
+    {
+      "orig": "        notify(if #won > 0 then string.format(\"You won: %s! Prize money %s.\", table.concat(won, \", \"), money(got)) elseif was_there then \"No award for you tonight. A new season starts now.\" else \"The Neon Palm Awards went on without you. The winners are in your app.\", 9)",
+      "zh": "        notify(if #won > 0 then string.format(\"恭喜获奖：%s！奖金 %s。\", table.concat(won, \"、\"), money(got)) elseif was_there then \"今晚遗憾陪跑，新赛季现已开启。\" else \"霓虹棕榈奖已闭幕，获奖名单可在应用中查看。\", 9)"
+    },
+    {
+      "orig": "        if job ~= nil and ((job :: Job).phase == \"filming\" or (job :: Job).phase == \"wrap\") then notify(\"Finish the shoot first.\", 4) return end",
+      "zh": "        if job ~= nil and ((job :: Job).phase == \"filming\" or (job :: Job).phase == \"wrap\") then notify(\"请先完成当前拍摄。\", 4) return end"
+    },
+    {
+      "orig": "        if scene_active then notify(\"Not in the middle of a scene.\", 4) return end",
+      "zh": "        if scene_active then notify(\"拍摄进行中，无法前往。\", 4) return end"
+    },
+    {
+      "orig": "            if me == nil or not on_foot(me) then notify(\"Get out of the car first.\", 4) return end",
+      "zh": "            if me == nil or not on_foot(me) then notify(\"请先下车。\", 4) return end"
+    },
+    {
+      "orig": "        return { icon = \"heart\", label = \"Walk in with\", value = if now == \"\" then \"Whoever fits\" elseif now == \"-\" then \"Nobody\" else now, side = turn, go = function() turn(1) end }",
+      "zh": "        return { icon = \"heart\", label = \"红毯舞伴\", value = if now == \"\" then \"自动匹配\" elseif now == \"-\" then \"独自前往\" else now, side = turn, go = function() turn(1) end }"
+    },
+    {
+      "orig": "    local LINES = { \"Cute. I shot that in one take.\", \"My cat has more range.\", \"See you at the Neon Palms. In the audience.\", \"Someone get them an acting coach.\", \"I turned this script down.\", \"Bold choice, releasing this in the same week as mine.\" }",
+      "zh": "    local LINES = { \"挺可爱的，我一条就过了。\", \"我家猫的演技都比这丰富。\", \"霓虹棕榈奖见——我在台上，你在台下。\", \"谁去给找个表演老师吧。\", \"这剧本我当初拒了。\", \"勇气可嘉，竟敢和我同一周发片。\" }"
+    },
+    {
+      "orig": "    local PROUD = { \"Did you see who won? Me.\", \"My trophy says hi.\", \"Best of the season. It's official now.\" }",
+      "zh": "    local PROUD = { \"看见谁拿奖了吗？是我。\", \"我的奖杯向你问好。\", \"本季最佳，实至名归。\" }"
+    },
+    {
+      "orig": "        notify(string.format(\"%s just took the %s job with %s. Be quicker next time.\", rival().name, o.studio.name, o.costar.name), 6)",
+      "zh": "        notify(string.format(\"%s 刚刚抢走了 %s 与 %s 的片约，下次手快点。\", rival().name, studio_cn(o.studio.name), o.costar.name), 6)"
+    },
+    {
+      "orig": "        if AW.post_told == false and S.days >= 0.3 and not scene_active then AW.post_told = true notify(\"Afterdark: the pictures from the awards night are out.\", 6) end",
+      "zh": "        if AW.post_told == false and S.days >= 0.3 and not scene_active then AW.post_told = true notify(\"Afterdark：颁奖之夜的现场照片已放出。\", 6) end"
+    },
+    {
+      "orig": "            if warp == nil and me ~= nil and interior_of(me) ~= 0 then start_show() elseif going <= 0 or (warp == nil and going < 6) then going = 0 notify(\"The opera house didn't open. Try again in a moment.\", 5) end",
+      "zh": "            if warp == nil and me ~= nil and interior_of(me) ~= 0 then start_show() elseif going <= 0 or (warp == nil and going < 6) then going = 0 notify(\"歌剧院暂未开门，请稍后再试。\", 5) end"
+    },
+    {
+      "orig": "            hero(ui, \"career\", \"NEON PALM AWARDS\", \"Season \" .. S.no, line, part)",
+      "zh": "            hero(ui, \"career\", \"霓虹棕榈奖\", \"第 \" .. S.no .. \" 季\", line, part)"
+    },
+    {
+      "orig": "        return { title = \"In the running\", rows = function()",
+      "zh": "        return { title = \"入围参选影片\", rows = function()"
+    },
+    {
+      "orig": "                table.insert(out, { icon = if mine then \"career\" else \"shoot\", label = f.title, sub = (if f.a == me_id() then \"You\" else names[f.a]) .. \" and \" .. names[f.b], value = buzz(f), tint = if mine then GOLD else nil })\n            end\n            if #out == 0 then table.insert(out, { icon = \"shoot\", label = \"No films yet this season\", off = true }) end",
+      "zh": "                table.insert(out, { icon = if mine then \"career\" else \"shoot\", label = f.title, sub = (if f.a == me_id() then \"你\" else names[f.a]) .. \" & \" .. names[f.b], value = buzz(f), tint = if mine then GOLD else nil })\n            end\n            if #out == 0 then table.insert(out, { icon = \"shoot\", label = \"本季暂无参选影片\", off = true }) end"
+    },
+    {
+      "orig": "        return { title = \"The nominees\", rows = function()",
+      "zh": "        return { title = \"提名名单\", rows = function()"
+    },
+    {
+      "orig": "                for _, n in l do table.insert(out, { icon = if is_me(n) then \"career\" else \"people\", label = n.name, sub = c.name, tint = if is_me(n) then GOLD else nil, value = if is_me(n) then \"You\" else nil :: any }) end",
+      "zh": "                for _, n in l do table.insert(out, { icon = if is_me(n) then \"career\" else \"people\", label = if c.id == \"studio\" then studio_cn(n.name) else n.name, sub = AW._cat_cn(c.name), tint = if is_me(n) then GOLD else nil, value = if is_me(n) then \"你\" else nil :: any }) end"
+    },
+    {
+      "orig": "        return { title = if only_mine then \"Your trophies\" else \"Past winners\", rows = function()",
+      "zh": "        return { title = if only_mine then \"我的奖杯\" else \"历届得主\", rows = function()"
+    },
+    {
+      "orig": "                table.insert(out, { icon = \"up\", label = \"Put them in front of you\", sub = \"Stand at a shelf or a table at home\", tint = GOOD, go = function()",
+      "zh": "                table.insert(out, { icon = \"up\", label = \"将奖杯摆在身前\", sub = \"请站在家中架子或桌子旁\", tint = GOOD, go = function()"
+    },
+    {
+      "orig": "                    Films.say(if AW.shelf.place(math.floor(AW.trophies)) then \"There they are\" else \"No room here. Step closer\")",
+      "zh": "                    Films.say(if AW.shelf.place(math.floor(AW.trophies)) then \"已摆好\" else \"这里放不下，请再靠近点\")"
+    },
+    {
+      "orig": "                if AW.shelf.count() > 0 then table.insert(out, { icon = \"lock\", label = \"Put them away again\", go = function() AW.shelf.remove() Films.say(\"Back in the box\") end }) end\n            end\n            for _, h in hall do if only_mine and h[5] ~= 1 and h[5] ~= \"1\" then continue end table.insert(out, { icon = if h[5] == 1 or h[5] == \"1\" then \"career\" else \"people\", label = tostring(h[3]), sub = string.format(\"%s, season %s\", tostring(h[2]), tostring(h[1])), tint = if h[5] == 1 or h[5] == \"1\" then GOLD else nil }) end\n            if #out == 0 then table.insert(out, { icon = \"career\", label = if only_mine then \"None yet. The jury is waiting\" else \"Nobody has won yet\", off = true }) end",
+      "zh": "                if AW.shelf.count() > 0 then table.insert(out, { icon = \"lock\", label = \"收起奖杯\", go = function() AW.shelf.remove() Films.say(\"已收进盒中\") end }) end\n            end\n            for _, h in hall do if only_mine and h[5] ~= 1 and h[5] ~= \"1\" then continue end table.insert(out, { icon = if h[5] == 1 or h[5] == \"1\" then \"career\" else \"people\", label = studio_cn(tostring(h[3])), sub = string.format(\"%s · 第 %s 季\", AW._cat_cn(tostring(h[2])), tostring(h[1])), tint = if h[5] == 1 or h[5] == \"1\" then GOLD else nil }) end\n            if #out == 0 then table.insert(out, { icon = \"career\", label = if only_mine then \"暂无奖杯，评审团正拭目以待\" else \"暂无历届得主\", off = true }) end"
+    },
+    {
+      "orig": "        return { title = if woman then \"Best Actress race\" else \"Best Actor race\", rows = function()",
+      "zh": "        return { title = if woman then \"最佳女主角竞争榜\" else \"最佳男主角竞争榜\", rows = function()"
+    },
+    {
+      "orig": "                table.insert(out, { icon = if you then \"career\" elseif k == 1 then \"up\" else \"people\", label = string.format(\"%d. %s\", k, if you then \"You\" else q.name), sub = if q.films == 1 then \"1 film\" else q.films .. \" films\", value = string.format(\"%.0f\", q.points), tint = if you then GOLD else nil })\n            end\n            if #out == 0 then table.insert(out, { icon = \"people\", label = \"Nobody has a film out yet\", off = true }) end",
+      "zh": "                table.insert(out, { icon = if you then \"career\" elseif k == 1 then \"up\" else \"people\", label = string.format(\"%d. %s\", k, if you then \"你\" else q.name), sub = q.films .. \" 部作品\", value = string.format(\"%.0f\", q.points), tint = if you then GOLD else nil })\n            end\n            if #out == 0 then table.insert(out, { icon = \"people\", label = \"暂无演员发布作品\", off = true }) end"
+    },
+    {
+      "orig": "        return { title = \"Feuds\", rows = function()",
+      "zh": "        return { title = \"圈内恩怨\", rows = function()"
+    },
+    {
+      "orig": "                table.insert(out, { icon = \"ranks\", label = a .. \" vs \" .. b, sub = if x < 1 then \"No films out yet\" elseif y < 1 then a .. \" leads\" else string.format(\"%s leads, %.0f to %.0f\", a, x, y) })",
+      "zh": "                table.insert(out, { icon = \"ranks\", label = a .. \" vs \" .. b, sub = if x < 1 then \"暂无作品上映\" elseif y < 1 then a .. \" 领先\" else string.format(\"%s 领先（%.0f : %.0f）\", a, x, y) })"
+    },
+    {
+      "orig": "        if #t <= 27 then return t, nil end",
+      "zh": "        if #t <= 36 then return t, nil end"
+    },
+    {
+      "orig": "        local cut = 27",
+      "zh": "        local cut = 36"
+    },
+    {
+      "orig": "        return string.sub(t, 1, cut - 1), string.sub(t, cut + 1)",
+      "zh": "        if string.sub(t, cut, cut) == \" \" then\n            return string.sub(t, 1, cut - 1), string.sub(t, cut + 1)\n        end\n        cut = math.min(#t, 36)\n        while cut > 1 do\n            local b = string.byte(t, cut)\n            if b < 128 or b >= 192 then break end\n            cut -= 1\n        end\n        if cut <= 1 then return t, nil end\n        return string.sub(t, 1, cut - 1), string.sub(t, cut)"
+    },
+    {
+      "orig": "        return { title = \"Industry news\", rows = function()",
+      "zh": "        return { title = \"业内动态\", rows = function()"
+    },
+    {
+      "orig": "            if #out == 0 then table.insert(out, { icon = \"chat\", label = \"Quiet for once\", off = true }) end",
+      "zh": "            if #out == 0 then table.insert(out, { icon = \"chat\", label = \"难得风平浪静\", off = true }) end"
+    },
+    {
+      "orig": "            table.insert(rows, 1, { icon = if yours then \"career\" else \"up\", label = tostring(h[3]), sub = tostring(h[2]), tint = if yours then GOLD else nil })",
+      "zh": "            table.insert(rows, 1, { icon = if yours then \"career\" else \"up\", label = studio_cn(tostring(h[3])), sub = AW._cat_cn(tostring(h[2])), tint = if yours then GOLD else nil })"
+    },
+    {
+      "orig": "            { r.handle, if rival_won then \"I cleared a shelf in January. Never in doubt.\" elseif mine_won then \"Congratulations. The jury was paid in sandwiches, right?\" else \"Neither of us won. I did it with better hair.\" },",
+      "zh": "            { r.handle, if rival_won then \"一月份我就清好奖杯架了，毫无悬念。\" elseif mine_won then \"恭喜啊。评委是拿三明治收买的吧？\" else \"咱俩都没拿奖，不过我发型更好看。\" },"
+    },
+    {
+      "orig": "            { \"sunny_vb\", (best.woman or \"She\") .. \" deserved it. I will hear nothing else.\" }, { \"nightowl\", (best.man or \"He\") .. \"? Over everybody? OK, fine. Fine.\" },",
+      "zh": "            { \"sunny_vb\", (best.woman or \"她\") .. \"实至名归，不接受反驳。\" }, { \"nightowl\", (best.man or \"他\") .. \"？赢过所有人？行吧，随你们。\" },"
+    },
+    {
+      "orig": "            { \"neonrider\", \"Who picked that music and can they do my wedding?\" }, { \"mrs_palms\", \"The dresses! The suits! The chairs could be softer.\" }, { \"keylento_kai\", if mine_won then \"Told you. Subscriber since day one.\" else \"You were robbed. Next season.\" },",
+      "zh": "            { \"neonrider\", \"这配乐谁选的？我结婚能请他们来吗？\" }, { \"mrs_palms\", \"礼服绝了！西装绝了！就是椅子可以再软点。\" }, { \"keylento_kai\", if mine_won then \"早说过你能行，开号第一天就关注了。\" else \"你被黑了，下赛季拿回来。\" },"
+    },
+    {
+      "orig": "            { \"dj_tide\", \"The carpet photos are better than my whole camera roll.\" } }",
+      "zh": "            { \"dj_tide\", \"红毯照比我整个相册拍得都好。\" } }"
+    },
+    {
+      "orig": "        return { title = \"Awards night\", rows = function() return table.clone(rows) end, head = function(ui: any) hero(ui, \"career\", \"THE NIGHT AFTER\", \"Neon Palm Awards\", \"Season \" .. (S.no - 1) .. \": who won\", nil) return 356, 7 end }",
+      "zh": "        return { title = \"颁奖之夜\", rows = function() return table.clone(rows) end, head = function(ui: any) hero(ui, \"career\", \"赛后热议\", \"霓虹棕榈奖\", \"第 \" .. (S.no - 1) .. \" 季：获奖名单\", nil) return 356, 7 end }"
+    },
+    {
+      "orig": "        return { icon = \"career\", label = \"The awards night\", sub = \"Winners and comments\", value = \"HOT\", tint = GOLD, go = function() After.show(AW.post_view()) end }",
+      "zh": "        return { icon = \"career\", label = \"颁奖之夜\", sub = \"获奖名单与热评\", value = \"热门\", tint = GOLD, go = function() After.show(AW.post_view()) end }"
+    },
+    {
+      "orig": "        return { title = \"How the jury votes\", rows = function() return {",
+      "zh": "        return { title = \"评审团评分规则\", rows = function() return {"
+    },
+    {
+      "orig": "            { icon = \"clock\", label = \"A full take counts most\", sub = \"Give the director all the time asked for\" }, { icon = \"shoot\", label = \"Then variety\", sub = \"Five changes in a film is the top\" },",
+      "zh": "            { icon = \"clock\", label = \"完整拍满最关键\", sub = \"尽量拍足导演要求的时长\" }, { icon = \"shoot\", label = \"其次看动作花样\", sub = \"单部切换 5 种姿势即可拉满\" },"
+    },
+    {
+      "orig": "            { icon = \"heart\", label = \"Then the audience\", sub = \"Likes on Afterdark\" }, { icon = \"studios\", label = \"And a little: the studio\", sub = \"Bigger names, better sets\" },",
+      "zh": "            { icon = \"heart\", label = \"再看观众口碑\", sub = \"参考 Afterdark 上的点赞率\" }, { icon = \"studios\", label = \"片方加分有限\", sub = \"大厂牌片场规格更高\" },"
+    },
+    {
+      "orig": "            { icon = \"people\", label = \"The same for everybody\", sub = \"Three films a star count, and juries have moods\" },",
+      "zh": "            { icon = \"people\", label = \"一视同仁\", sub = \"每人最多计 3 部佳作，评委各有偏好\" },"
+    },
+    {
+      "orig": "            { icon = \"ranks\", label = \"Nobody sweeps the night\", sub = \"Two prizes at most for one film or one star\" }, } end, head = function() return 128, 9 end }",
+      "zh": "            { icon = \"ranks\", label = \"奖项不搞包揽\", sub = \"单部作品或单人最多拿两奖\" }, } end, head = function() return 128, 9 end }"
+    },
+    {
+      "orig": "        return { title = \"Awards\", rows = function()",
+      "zh": "        return { title = \"颁奖季\", rows = function()"
+    },
+    {
+      "orig": "                table.insert(out, { icon = \"up\", label = \"Go to the show\", value = \"Skip the drive\", tint = GOOD, go = function() hub_action = \"films_show\" Films.say(\"Off to the opera house\") end })",
+      "zh": "                table.insert(out, { icon = \"up\", label = \"前往颁奖礼\", value = \"直接传送\", tint = GOOD, go = function() hub_action = \"films_show\" Films.say(\"出发前往歌剧院\") end })"
+    },
+    {
+      "orig": "                table.insert(out, { icon = \"route\", label = \"Drive there\", go = function()",
+      "zh": "                table.insert(out, { icon = \"route\", label = \"驾车前往\", go = function()"
+    },
+    {
+      "orig": "                        local ok, id = pcall(GameUI.map.blip, { x = p.x, y = p.y, z = p.z }, { text = \"Neon Palm Awards\" })",
+      "zh": "                        local ok, id = pcall(GameUI.map.blip, { x = p.x, y = p.y, z = p.z }, { text = \"霓虹棕榈奖\" })"
+    },
+    {
+      "orig": "                    end\n                    Films.say(\"It's on your map\")",
+      "zh": "                    end\n                    Films.say(\"已标在地图上\")"
+    },
+    {
+      "orig": "                table.insert(out, { icon = \"people\", label = \"The nominees\", value = if #my_noms() > 0 then \"You: \" .. #my_noms() else nil :: any, tint = GOLD, go = function() Films.show(noms_view()) end })\n            end\n            table.insert(out, { icon = \"ranks\", label = \"Best Actress race\", value = (function() local q = biz.race(true)[1] return if q ~= nil then (if q.i == me_id() then \"You\" else string.split(q.name, \" \")[1]) else nil end)(), go = function() Films.show(AW.race_view(true)) end })\n            table.insert(out, { icon = \"ranks\", label = \"Best Actor race\", value = (function() local q = biz.race(false)[1] return if q ~= nil then (if q.i == me_id() then \"You\" else string.split(q.name, \" \")[1]) else nil end)(), go = function() Films.show(AW.race_view(false)) end })\n            table.insert(out, { icon = \"people\", label = \"Feuds\", go = function() Films.show(AW.feuds_view()) end })\n            table.insert(out, { icon = \"chat\", label = \"Industry news\", go = function() Films.show(AW.news_view()) end })\n            table.insert(out, { icon = \"shoot\", label = \"Films in the running\", value = tostring(#films), go = function() Films.show(films_view()) end })\n            table.insert(out, { icon = \"career\", label = \"Your trophies\", value = tostring(math.floor(AW.trophies)), tint = GOLD, go = function() Films.show(hall_view(true)) end })\n            table.insert(out, { icon = \"ranks\", label = \"Past winners\", go = function() Films.show(hall_view()) end })",
+      "zh": "                table.insert(out, { icon = \"people\", label = \"提名名单\", value = if #my_noms() > 0 then \"你：\" .. #my_noms() else nil :: any, tint = GOLD, go = function() Films.show(noms_view()) end })\n            end\n            table.insert(out, { icon = \"ranks\", label = \"最佳女主角榜\", value = (function() local q = biz.race(true)[1] return if q ~= nil then (if q.i == me_id() then \"你\" else string.split(q.name, \" \")[1]) else nil end)(), go = function() Films.show(AW.race_view(true)) end })\n            table.insert(out, { icon = \"ranks\", label = \"最佳男主角榜\", value = (function() local q = biz.race(false)[1] return if q ~= nil then (if q.i == me_id() then \"你\" else string.split(q.name, \" \")[1]) else nil end)(), go = function() Films.show(AW.race_view(false)) end })\n            table.insert(out, { icon = \"people\", label = \"圈内恩怨\", go = function() Films.show(AW.feuds_view()) end })\n            table.insert(out, { icon = \"chat\", label = \"业内动态\", go = function() Films.show(AW.news_view()) end })\n            table.insert(out, { icon = \"shoot\", label = \"参选影片\", value = tostring(#films), go = function() Films.show(films_view()) end })\n            table.insert(out, { icon = \"career\", label = \"我的奖杯\", value = tostring(math.floor(AW.trophies)), tint = GOLD, go = function() Films.show(hall_view(true)) end })\n            table.insert(out, { icon = \"ranks\", label = \"历届得主\", go = function() Films.show(hall_view()) end })"
+    },
+    {
+      "orig": "            table.insert(out, { icon = \"route\", label = \"Red carpet\", value = if AW.carpet then \"On\" else \"Off\", go = function() AW.carpet = not AW.carpet vise.storage.set(\"aw_carpet\", if AW.carpet then 1 else 0) end })",
+      "zh": "            table.insert(out, { icon = \"route\", label = \"走红毯\", value = if AW.carpet then \"开启\" else \"关闭\", go = function() AW.carpet = not AW.carpet vise.storage.set(\"aw_carpet\", if AW.carpet then 1 else 0) end })"
+    },
+    {
+      "orig": "            table.insert(out, { icon = \"people\", label = \"Guests\", value = if AW.small then \"Fewer (faster)\" else \"Everybody\", go = function() AW.small = not AW.small vise.storage.set(\"aw_small\", if AW.small then 1 else 0) end })",
+      "zh": "            table.insert(out, { icon = \"people\", label = \"现场宾客\", value = if AW.small then \"精简（更流畅）\" else \"全员\", go = function() AW.small = not AW.small vise.storage.set(\"aw_small\", if AW.small then 1 else 0) end })"
+    },
+    {
+      "orig": "            table.insert(out, { icon = \"chat\", label = \"Music at the show\", value = if AW.music ~= nil then \"On\" else \"Off\", go = function() AW.music = if AW.music ~= nil then nil else STATION vise.storage.set(\"aw_music\", if AW.music ~= nil then 1 else 0) end })",
+      "zh": "            table.insert(out, { icon = \"chat\", label = \"现场音乐\", value = if AW.music ~= nil then \"开启\" else \"关闭\", go = function() AW.music = if AW.music ~= nil then nil else STATION vise.storage.set(\"aw_music\", if AW.music ~= nil then 1 else 0) end })"
+    },
+    {
+      "orig": "            table.insert(out, { icon = \"chat\", label = \"How the jury votes\", go = function() Films.show(AW.rules_view()) end })",
+      "zh": "            table.insert(out, { icon = \"chat\", label = \"评审团评分规则\", go = function() Films.show(AW.rules_view()) end })"
+    },
+    {
+      "orig": "            if noms ~= nil then return card_head(\"The show waits \" .. AW.in_days(S.wait), nil)(ui) end",
+      "zh": "            if noms ~= nil then return card_head(\"颁奖礼还剩 \" .. AW.in_days(S.wait), nil)(ui) end"
+    },
+    {
+      "orig": "            return card_head(\"Nominees in \" .. AW.in_days(AW.season() - S.days), S.days / AW.season())(ui)",
+      "zh": "            return card_head(\"距提名公布还有 \" .. AW.in_days(AW.season() - S.days), S.days / AW.season())(ui)"
+    },
+    {
+      "orig": "        return { icon = \"career\", label = \"Neon Palm Awards\", sub = if noms ~= nil then \"The show is on!\" else \"Season \" .. S.no, value = if noms ~= nil then AW.in_days(S.wait) else AW.in_days(AW.season() - S.days), tint = GOLD, go = function() Films.show(AW.view()) end }",
+      "zh": "        return { icon = \"career\", label = \"霓虹棕榈奖\", sub = if noms ~= nil then \"颁奖礼进行中！\" else \"第 \" .. S.no .. \" 季\", value = if noms ~= nil then AW.in_days(S.wait) else AW.in_days(AW.season() - S.days), tint = GOLD, go = function() Films.show(AW.view()) end }"
+    },
+    {
+      "orig": "    local PORT = \"On LibertyCity it is called \\\"VISF - VISE Compatible\\\", by Frou Dump.\"",
+      "zh": "    local PORT = \"LibertyCity 上的模组名为《VISF - VISE Compatible》，作者 Frou Dump。\""
+    },
+    {
+      "orig": "        add(\"check\", \"VISE\", \"ok\", \"Running\", \"VISE runs this mod. It works, or you wouldn't see this page.\")",
+      "zh": "        add(\"check\", \"VISE\", \"ok\", \"运行中\", \"本模组依托 VISE 运行。能看到此页说明它工作正常。\")"
+    },
+    {
+      "orig": "            if clock < 25 then add(\"clock\", \"Helper plugin\", \"wait\", \"Looking...\", \"Give it a few seconds after the game has started.\")",
+      "zh": "            if clock < 25 then add(\"clock\", \"桥接插件\", \"wait\", \"检测中…\", \"游戏刚启动时请稍等几秒。\")"
+    },
+    {
+      "orig": "                add(\"cross\", \"Helper plugin\", \"bad\", if bridge_seen then \"Old version\" else \"Missing\", \"Copy kz-visf-bridge.asi from the zip into your plugins folder, over the old one if you have it. Close the game first, because Windows locks the file while it runs.\",",
+      "zh": "                add(\"cross\", \"桥接插件\", \"bad\", if bridge_seen then \"版本过旧\" else \"缺失\", \"请先关闭游戏，再将压缩包中的 kz-visf-bridge.asi 复制到 plugins 文件夹（如有旧版请覆盖）。\","
+    },
+    {
+      "orig": "                    if bridge_seen then \"the helper plugin is an old version\" else \"the helper plugin is missing\")",
+      "zh": "                    if bridge_seen then \"桥接插件版本过旧\" else \"缺少桥接插件\")"
+    },
+    {
+      "orig": "        add(\"check\", \"Helper plugin\", \"ok\", \"OK\", \"kz-visf-bridge.asi is there and tells the app about VISF.\")",
+      "zh": "        add(\"check\", \"桥接插件\", \"ok\", \"正常\", \"kz-visf-bridge.asi 已加载，可向应用汇报 VISF 状态。\")"
+    },
+    {
+      "orig": "                add(\"cross\", \"VISF\", \"bad\", \"Not started\", \"The files are there, but the game didn't load them. Check that VISF is switched on in the mod list of your launcher, then start the game again. \" .. PORT, \"it is installed but didn't start\")",
+      "zh": "                add(\"cross\", \"VISF\", \"bad\", \"未启动\", \"文件已存在但游戏未加载。请在启动器的模组列表中确认已启用 VISF，然后重启游戏。\" .. PORT, \"已安装但未启动\")"
+    },
+    {
+      "orig": "                add(\"cross\", \"VISF\", \"bad\", \"Not installed\", \"VISF is a separate mod. This one can't film without it. \" .. PORT .. \" Copy its files into your game folder with the game closed.\", \"it is not installed\")",
+      "zh": "                add(\"cross\", \"VISF\", \"bad\", \"未安装\", \"VISF 为独立前置模组，缺之无法拍摄。\" .. PORT .. \" 请在关闭游戏后将其文件放入游戏目录。\", \"未安装\")"
+    },
+    {
+      "orig": "        if n > 1 then add(\"cross\", \"VISF\", \"bad\", \"Two at once\", \"Two versions of VISF are running. Close the game and keep one. To keep the VISE Compatible one, take bbc_mods.dll away. Leave xinput1_4.dll alone, VISE needs it.\", \"two versions run at once\")",
+      "zh": "        if n > 1 then add(\"cross\", \"VISF\", \"bad\", \"版本冲突\", \"同时运行了两个版本的 VISF。请关闭游戏并只保留一个：若保留 VISE 兼容版，请移除 bbc_mods.dll（勿删 xinput1_4.dll，VISE 需要它）。\", \"两个版本同时运行\")"
+    },
+    {
+      "orig": "        elseif g.original then add(\"check\", \"VISF\", \"look\", \"Original\", \"This is the original VISF. It can have trouble next to VISE. If scenes work for you, change nothing. If they don't, use the VISE Compatible version. \" .. PORT)",
+      "zh": "        elseif g.original then add(\"check\", \"VISF\", \"look\", \"原版\", \"当前为原版 VISF，与 VISE 共存时可能冲突。若能正常拍摄可不改；若无法开拍，请换用 VISE 兼容版。\" .. PORT)"
+    },
+    {
+      "orig": "        elseif g.plus then add(\"check\", \"VISF\", \"look\", \"VISF+\", \"This is VISF+, a different version. This mod wasn't tested with it. If scenes work for you, change nothing.\")",
+      "zh": "        elseif g.plus then add(\"check\", \"VISF\", \"look\", \"VISF+\", \"当前为 VISF+ 衍生版，本模组未对其做过测试。若能正常拍摄则无需改动。\")"
+    },
+    {
+      "orig": "        else add(\"check\", \"VISF\", \"ok\", \"OK\", \"VISF for VISE is running.\") end",
+      "zh": "        else add(\"check\", \"VISF\", \"ok\", \"正常\", \"VISE 兼容版 VISF 运行正常。\") end"
+    },
+    {
+      "orig": "            add(\"cross\", \"Switched on\", \"bad\", \"Off\", \"VISF is switched off. Open the pause menu, look for VISF Settings (or Mod Settings > Intimacy) and turn it on.\", \"it is switched off\")",
+      "zh": "            add(\"cross\", \"功能开关\", \"bad\", \"已关闭\", \"VISF 处于关闭状态。请打开暂停菜单，在 VISF 设置（或 Mod Settings > Intimacy）中将其开启。\", \"开关已关闭\")"
+    },
+    {
+      "orig": "        elseif e == \"\" then add(\"check\", \"Switched on\", \"look\", \"Not set\", \"Your mods.ini has no line for VISF. If scenes don't start, open the pause menu, look for VISF Settings (or Mod Settings > Intimacy) and turn it on.\")",
+      "zh": "        elseif e == \"\" then add(\"check\", \"功能开关\", \"look\", \"未配置\", \"你的 mods.ini 中没有 VISF 配置项。若无法开拍，请到暂停菜单的 VISF 设置（或 Mod Settings > Intimacy）中开启。\")"
+    },
+    {
+      "orig": "        else add(\"check\", \"Switched on\", \"ok\", \"Yes\", \"VISF is switched on.\") end",
+      "zh": "        else add(\"check\", \"功能开关\", \"ok\", \"已开启\", \"VISF 功能已开启。\") end"
+    },
+    {
+      "orig": "        if (tonumber(g.packs) or 0) < 1 then add(\"cross\", \"Animation files\", \"bad\", \"Missing\", \"VISF's animation files are not where they should be. Copy the whole VISF zip again, with its folders, not only the .dll file.\", \"its animation files are missing\")",
+      "zh": "        if (tonumber(g.packs) or 0) < 1 then add(\"cross\", \"动作资源\", \"bad\", \"缺失\", \"未找到 VISF 动作包文件。请重新完整解压 VISF 压缩包（包含文件夹），不要只复制 .dll。\", \"缺少动作文件\")"
+    },
+    {
+      "orig": "        else add(\"check\", \"Animation files\", \"ok\", string.format(\"%d packs\", g.packs), \"VISF's animation files are in place.\") end",
+      "zh": "        else add(\"check\", \"动作资源\", \"ok\", string.format(\"%d 个动作包\", g.packs), \"VISF 动作资源已就绪。\") end"
+    },
+    {
+      "orig": "        if not g.log and not bridge_seen then add(\"cross\", \"Working\", \"bad\", \"No answer\", \"VISF was loaded but hasn't written anything to its log. Start the game again. If it stays like this, VISF may not fit your game version (it needs 1.0.2.1).\", \"it gives no answer\")",
+      "zh": "        if not g.log and not bridge_seen then add(\"cross\", \"运行响应\", \"bad\", \"无响应\", \"VISF 已加载但未写入日志。请重启游戏；若仍如此，可能与当前游戏版本不匹配（需 1.0.2.1）。\", \"无响应\")"
+    },
+    {
+      "orig": "        else add(\"check\", \"Working\", \"ok\", \"Yes\", \"VISF answers.\") end",
+      "zh": "        else add(\"check\", \"运行响应\", \"ok\", \"正常\", \"VISF 响应正常。\") end"
+    },
+    {
+      "orig": "            if c == nil then ui.wrap(\"Fix the point above it first.\", 32, 140, 30, ui.W - 64, ui.C.TEXT) return 560, 2 end",
+      "zh": "            if c == nil then ui.wrap(\"请先解决上面标红的问题。\", 32, 140, 30, ui.W - 64, ui.C.TEXT) return 560, 2 end"
+    },
+    {
+      "orig": "        local LIST = { { \"quick_start\", \"Start a scene\", \"play\" }, { \"end_scene\", \"End the scene\", \"cross\" }, { \"next_stage\", \"Next stage\", \"right\" }, { \"prev_stage\", \"Previous stage\", \"left\" },",
+      "zh": "        local LIST = { { \"quick_start\", \"开始拍摄\", \"play\" }, { \"end_scene\", \"结束拍摄\", \"cross\" }, { \"next_stage\", \"下一阶段/动作\", \"right\" }, { \"prev_stage\", \"上一阶段/动作\", \"left\" },"
+    },
+    {
+      "orig": "            { \"next_pack\", \"Next animation pack\", \"right\" }, { \"prev_pack\", \"Previous pack\", \"left\" }, { \"speed_up\", \"Faster\", \"up\" }, { \"speed_down\", \"Slower\", \"clock\" }, { \"cycle_camera\", \"Change camera\", \"videos\" } }",
+      "zh": "            { \"next_pack\", \"下一动作包\", \"right\" }, { \"prev_pack\", \"上一动作包\", \"left\" }, { \"speed_up\", \"加快速度\", \"up\" }, { \"speed_down\", \"放慢速度\", \"clock\" }, { \"cycle_camera\", \"切换镜头\", \"videos\" } }"
+    },
+    {
+      "orig": "        return { title = \"VISF keys\", rows = function()",
+      "zh": "        return { title = \"VISF 按键\", rows = function()"
+    },
+    {
+      "orig": "            for _, k in LIST do table.insert(out, { icon = k[3], label = k[2], sub = \"Pad: \" .. (SU.named(\"pad_\" .. k[1]) or \"not set\"), value = SU.named(k[1]) or (if SU.got == nil then \"?\" else \"Not set\") }) end",
+      "zh": "            for _, k in LIST do table.insert(out, { icon = k[3], label = k[2], sub = \"手柄：\" .. (SU.named(\"pad_\" .. k[1]) or \"未设置\"), value = SU.named(k[1]) or (if SU.got == nil then \"?\" else \"未设置\") }) end"
+    },
+    {
+      "orig": "            ui.text(\"Start: stand next to your co-star\", 32, 126, 25, ui.C.DIM)",
+      "zh": "            ui.text(\"提示：站到搭档身旁即可开拍\", 32, 126, 25, ui.C.DIM)"
+    },
+    {
+      "orig": "        return { title = \"Setup check\", rows = function()",
+      "zh": "        return { title = \"环境检测\", rows = function()"
+    },
+    {
+      "orig": "            table.insert(out, { icon = \"tag\", label = \"VISF keys\", go = function() Films.show(SU.keys_view()) end })",
+      "zh": "            table.insert(out, { icon = \"tag\", label = \"VISF 按键\", go = function() Films.show(SU.keys_view()) end })"
+    },
+    {
+      "orig": "            ui.text(if bad ~= nil then \"Not ready yet\" elseif SU.got == nil then \"Looking...\" else \"Ready to film\", 32, 126, 44, if bad ~= nil then BAD elseif SU.got == nil then DIM else GOOD, \"condensed\")",
+      "zh": "            ui.text(if bad ~= nil then \"尚未就绪\" elseif SU.got == nil then \"检测中…\" else \"已就绪，可开拍\", 32, 126, 44, if bad ~= nil then BAD elseif SU.got == nil then DIM else GOOD, \"condensed\")"
+    },
+    {
+      "orig": "            ui.wrap(if bad ~= nil then \"Open the red line to see what to do.\" else \"Open a line to read more.\", 32, 186, 25, ui.W - 64, ui.C.DIM)",
+      "zh": "            ui.wrap(if bad ~= nil then \"点开标红条目查看解决方法。\" else \"点开任意条目查看详情。\", 32, 186, 25, ui.W - 64, ui.C.DIM)"
+    },
+    {
+      "orig": "        table.insert(out, { icon = if bad ~= nil then \"cross\" else \"check\", label = \"Setup check\", value = if bad ~= nil then \"Fix me\" elseif SU.got == nil then \"...\" else \"OK\", tint = if bad ~= nil then BAD else GOOD, go = function() Films.show(SU.view()) end })\n        table.insert(out, { icon = \"tag\", label = \"VISF keys\", go = function() Films.show(SU.keys_view()) end })",
+      "zh": "        table.insert(out, { icon = if bad ~= nil then \"cross\" else \"check\", label = \"环境检测\", value = if bad ~= nil then \"需修复\" elseif SU.got == nil then \"…\" else \"正常\", tint = if bad ~= nil then BAD else GOOD, go = function() Films.show(SU.view()) end })\n        table.insert(out, { icon = \"tag\", label = \"VISF 按键\", go = function() Films.show(SU.keys_view()) end })"
+    },
+    {
+      "orig": "    return { title = \"Job offer\", rows = function()",
+      "zh": "    return { title = \"通告详情\", rows = function()"
+    },
+    {
+      "orig": "        if job ~= nil then table.insert(out, { icon = \"lock\", label = \"You have a shoot booked\", off = true, go = function() Films.go(\"shoot\") end })",
+      "zh": "        if job ~= nil then table.insert(out, { icon = \"lock\", label = \"你已有预约的拍摄\", off = true, go = function() Films.go(\"shoot\") end })"
+    },
+    {
+      "orig": "        else table.insert(out, { icon = \"check\", label = \"Accept\", value = money(o.pay), tint = GOOD, go = function()",
+      "zh": "        else table.insert(out, { icon = \"check\", label = \"接下通告\", value = money(o.pay), tint = GOOD, go = function()"
+    },
+    {
+      "orig": "            if accept(o) then Films.go(\"shoot\") Films.say(\"Booked. The studio is on your map\") end end }) end",
+      "zh": "            if accept(o) then Films.go(\"shoot\") Films.say(\"已接单，片场已标在地图上\") end end }) end"
+    },
+    {
+      "orig": "        table.insert(out, { icon = \"money\", label = if o.asked then \"Final offer\" else \"Ask for 20% more\", off = o.asked, go = function()",
+      "zh": "        table.insert(out, { icon = \"money\", label = if o.asked then \"已是最终报价\" else \"加价 20%\", off = o.asked, go = function()"
+    },
+    {
+      "orig": "            if o.asked then Films.say(\"They won't go higher\") return end",
+      "zh": "            if o.asked then Films.say(\"对方不会再加价了\") return end"
+    },
+    {
+      "orig": "                Films.say(\"They said yes!\")",
+      "zh": "                Films.say(\"对方同意了！\")"
+    },
+    {
+      "orig": "            elseif math.random() < 0.5 then Films.say(\"No, that's our final offer\")",
+      "zh": "            elseif math.random() < 0.5 then Films.say(\"不行，这就是最终报价\")"
+    },
+    {
+      "orig": "                Films.say(\"They gave the job to someone else\")",
+      "zh": "                Films.say(\"对方把通告给别人了\")"
+    },
+    {
+      "orig": "        table.insert(out, { icon = \"heart\", label = AW.feeling(o.ci), sub = if AW.holders[AW.pid(o.ci)] then \"Award winner: 10% more pay\" else o.costar.name, tint = if AW.bond[o.ci] >= 3 then GOLD else nil })",
+      "zh": "        table.insert(out, { icon = \"heart\", label = AW.feeling(o.ci), sub = if AW.holders[AW.pid(o.ci)] then \"获奖明星：片酬 +10%\" else o.costar.name, tint = if AW.bond[o.ci] >= 3 then GOLD else nil })"
+    },
+    {
+      "orig": "        local y = art_head(ui, photo_of(o.si, o.card), cap(o.shoot), \"with \" .. o.costar.name, set_of(o.si).place)",
+      "zh": "        local y = art_head(ui, photo_of(o.si, o.card), cap(o.shoot), \"搭档：\" .. o.costar.name, set_of(o.si).place)"
+    },
+    {
+      "orig": "        ui.tiles(y, { { \"studios\", o.studio.name, mood(o.si) }, { \"clock\", \"Length\", mmss(o.len) } })",
+      "zh": "        ui.tiles(y, { { \"studios\", studio_cn(o.studio.name), mood(o.si) }, { \"clock\", \"时长\", mmss(o.len) } })"
+    },
+    {
+      "orig": "    return { title = st.name, rows = function()",
+      "zh": "    return { title = studio_cn(st.name), rows = function()"
+    },
+    {
+      "orig": "        local label, value, ok = \"Sign for 3 films\", money(st.base * 2) .. \" bonus\", false",
+      "zh": "        local label, value, ok = \"签署 3 部片约\", \"奖金 \" .. money(st.base * 2), false"
+    },
+    {
+      "orig": "        if fame < st.min_fame then label, value = \"Locked\", string.format(\"Fame %d\", st.min_fame)",
+      "zh": "        if fame < st.min_fame then label, value = \"未解锁\", string.format(\"需名气 %d\", st.min_fame)"
+    },
+    {
+      "orig": "        elseif mine then label, value = \"Your contract\", string.format(\"%d of 3 films\", deal.done)",
+      "zh": "        elseif mine then label, value = \"当前合约\", string.format(\"已完成 %d/3 部\", deal.done)"
+    },
+    {
+      "orig": "        elseif deal ~= nil then label, value = \"Signed with another studio\", nil :: any",
+      "zh": "        elseif deal ~= nil then label, value = \"已与其他制片厂签约\", nil :: any"
+    },
+    {
+      "orig": "        elseif rep[si] < 1 then label, value = \"Do a good film for them first\", nil :: any",
+      "zh": "        elseif rep[si] < 1 then label, value = \"请先为该厂拍一部好片\", nil :: any"
+    },
+    {
+      "orig": "                Films.say(\"Signed! +15% pay until it's done\")",
+      "zh": "                Films.say(\"签约成功！合约期内片酬 +15%\")"
+    },
+    {
+      "orig": "            table.insert(out, { icon = \"home\", label = \"Visit the studio\", value = q.place, off = busy, go = function()",
+      "zh": "            table.insert(out, { icon = \"home\", label = \"前往片场参观\", value = q.place, off = busy, go = function()"
+    },
+    {
+      "orig": "                if not busy and warp_to({ q.lx, q.ly, q.lz }, q.x, q.y) then Films.say(\"Moving you there\") end",
+      "zh": "                if not busy and warp_to({ q.lx, q.ly, q.lz }, q.x, q.y) then Films.say(\"正在前往片场\") end"
+    },
+    {
+      "orig": "            table.insert(out, { icon = \"check\", label = \"Film in the room I'm in\", go = function() Films.say(save_room(si)) end })",
+      "zh": "            table.insert(out, { icon = \"check\", label = \"将当前房间设为片场\", go = function() Films.say(save_room(si)) end })"
+    },
+    {
+      "orig": "                table.insert(out, { icon = \"cross\", label = \"Back to \" .. st.set.place, go = function()",
+      "zh": "                table.insert(out, { icon = \"cross\", label = \"恢复默认片场：\" .. st.set.place, go = function()"
+    },
+    {
+      "orig": "                    Films.say(\"Back at \" .. st.set.place)",
+      "zh": "                    Films.say(\"已恢复为 \" .. st.set.place)"
+    },
+    {
+      "orig": "        art_head(ui, photo_of(si, 6), \"From \" .. money(st.base), if fame < st.min_fame then string.format(\"Needs fame %d, you have %d\", st.min_fame, math.floor(fame)) elseif wait > 0 then \"Not calling you for \" .. mmss(wait) else \"Calls you with offers\", mood(si))",
+      "zh": "        art_head(ui, photo_of(si, 6), money(st.base) .. \" 起\", if fame < st.min_fame then string.format(\"需名气 %d（当前 %d）\", st.min_fame, math.floor(fame)) elseif wait > 0 then \"冷却中：\" .. mmss(wait) else \"可接通告\", mood(si))"
+    },
+    {
+      "orig": "        ui.wrap(\"A contract pays 15% more per film and a bonus after three.\", 32, 446, 25, ui.W - 64, ui.C.DIM)",
+      "zh": "        ui.wrap(\"签约后每部片酬 +15%，拍满三部另有奖金。\", 32, 446, 25, ui.W - 64, ui.C.DIM)"
+    },
+    {
+      "orig": "    Films = Kit.new({ name = \"Leonida Films\", log = \"leonida_films: app: \", accent = { 250, 200, 92, 1 }, picture = \"leonida_films/studio.png\", picture_name = \"leonida_films_studio\", clock = clock_text,",
+      "zh": "    Films = Kit.new({ name = \"列奥尼达影业\", log = \"leonida_films: app: \", accent = { 250, 200, 92, 1 }, picture = \"leonida_films/studio.png\", picture_name = \"leonida_films_studio\", clock = clock_text,"
+    },
+    {
+      "orig": "        pages = { { id = \"jobs\", tab = \"Jobs\", title = \"Leonida Films\", icon = \"jobs\" }, { id = \"shoot\", tab = \"Shoot\", title = \"My shoot\", icon = \"shoot\" },",
+      "zh": "        pages = { { id = \"jobs\", tab = \"通告\", title = \"列奥尼达影业\", icon = \"jobs\" }, { id = \"shoot\", tab = \"拍摄\", title = \"我的拍摄\", icon = \"shoot\" },"
+    },
+    {
+      "orig": "            { id = \"career\", tab = \"Career\", title = \"Career\", icon = \"career\" }, { id = \"studios\", tab = \"Studios\", title = \"Studios\", icon = \"studios\" } },",
+      "zh": "            { id = \"career\", tab = \"生涯\", title = \"演艺生涯\", icon = \"career\" }, { id = \"studios\", tab = \"片厂\", title = \"制片厂\", icon = \"studios\" } },"
+    },
+    {
+      "orig": "                if bad ~= nil then table.insert(out, { icon = \"cross\", label = \"VISF isn't ready\", value = \"Fix\", tint = BAD, go = function() Films.show(SU.view()) end }) end",
+      "zh": "                if bad ~= nil then table.insert(out, { icon = \"cross\", label = \"VISF 未就绪\", value = \"修复\", tint = BAD, go = function() Films.show(SU.view()) end }) end"
+    },
+    {
+      "orig": "                    table.insert(out, { icon = \"shoot\", label = o.studio.name, sub = mmss(o.len) .. \", \" .. o.shoot .. \" with \" .. o.costar.name, value = money(o.pay), tint = GOOD, go = function() Films.show(offer_view(o)) end })",
+      "zh": "                    table.insert(out, { icon = \"shoot\", label = studio_cn(o.studio.name), sub = mmss(o.len) .. \" · \" .. o.shoot .. \"（\" .. o.costar.name .. \"）\", value = money(o.pay), tint = GOOD, go = function() Films.show(offer_view(o)) end })"
+    },
+    {
+      "orig": "                if #out == 0 then table.insert(out, { icon = \"clock\", label = \"No offers right now\", off = true }) end",
+      "zh": "                if #out == 0 then table.insert(out, { icon = \"clock\", label = \"暂无新通告\", off = true }) end"
+    },
+    {
+      "orig": "                    table.insert(out, { icon = \"home\", label = \"Leave the studio\", tint = GOLD, go = function() hub_action = \"films_leave\" Films.say(\"Back outside\") end })",
+      "zh": "                    table.insert(out, { icon = \"home\", label = \"离开片场\", tint = GOLD, go = function() hub_action = \"films_leave\" Films.say(\"已回到室外\") end })"
+    },
+    {
+      "orig": "                    table.insert(out, { icon = \"jobs\", label = \"Find a job\", go = function() Films.go(\"jobs\") end })",
+      "zh": "                    table.insert(out, { icon = \"jobs\", label = \"去找通告\", go = function() Films.go(\"jobs\") end })"
+    },
+    {
+      "orig": "                    table.insert(out, { icon = \"clock\", label = \"Timer without a job\", value = mmss(free_goal), side = set, go = function() if free_goal >= 600 then free_goal = 0 end set(1) end })",
+      "zh": "                    table.insert(out, { icon = \"clock\", label = \"自由拍摄计时目标\", value = mmss(free_goal), side = set, go = function() if free_goal >= 600 then free_goal = 0 end set(1) end })"
+    },
+    {
+      "orig": "                table.insert(out, { icon = \"route\", label = \"Mark the studio on the map\", off = busy, go = function()",
+      "zh": "                table.insert(out, { icon = \"route\", label = \"在地图上标记片场\", off = busy, go = function()"
+    },
+    {
+      "orig": "                    if j.blip ~= nil and GameUI ~= nil then pcall(GameUI.map.destination.set_blip, j.blip) end\n                    Films.say(\"It's on your map\")",
+      "zh": "                    if j.blip ~= nil and GameUI ~= nil then pcall(GameUI.map.destination.set_blip, j.blip) end\n                    Films.say(\"已标在地图上\")"
+    },
+    {
+      "orig": "                table.insert(out, { icon = \"up\", label = \"Skip the drive\", off = busy, go = function() if not busy then hub_action = \"films_goto\" Films.say(\"Moving you to the studio\") end end })",
+      "zh": "                table.insert(out, { icon = \"up\", label = \"直接传送到片场\", off = busy, go = function() if not busy then hub_action = \"films_goto\" Films.say(\"正在前往片场\") end end })"
+    },
+    {
+      "orig": "                table.insert(out, { icon = \"cross\", label = if hot then \"Sure? Press again\" else \"Cancel the shoot\", tint = BAD, off = busy, go = function()",
+      "zh": "                table.insert(out, { icon = \"cross\", label = if hot then \"确定？再按一次取消\" else \"取消本次拍摄\", tint = BAD, off = busy, go = function()"
+    },
+    {
+      "orig": "                    if clock < confirm_until then confirm_until = 0 end_job(\"cancelled\") Films.say(\"Cancelled. They won't be happy\") else confirm_until = clock + 3 end",
+      "zh": "                    if clock < confirm_until then confirm_until = 0 end_job(\"cancelled\") Films.say(\"已取消，片方会很不高兴\") else confirm_until = clock + 3 end"
+    },
+    {
+      "orig": "                    table.insert(out, { icon = \"check\", label = \"Goal: \" .. g[1], sub = string.format(\"%s of %s\", short_num(math.min(have, need)), short_num(need)), value = money(g[2]), tint = GOLD })",
+      "zh": "                    table.insert(out, { icon = \"check\", label = \"目标：\" .. g[1], sub = string.format(\"%s / %s\", short_num(math.min(have, need)), short_num(need)), value = money(g[2]), tint = GOLD })"
+    },
+    {
+      "orig": "                    table.insert(out, { icon = \"shoot\", label = cap(h[1]), sub = (h[2] or \"\") .. \", \" .. (h[4] or \"\"), value = money(tonumber(h[3]) or 0), tint = GOOD })",
+      "zh": "                    table.insert(out, { icon = \"shoot\", label = cap(h[1]), sub = studio_cn(h[2] or \"\") .. \" · \" .. (h[4] or \"\"), value = money(tonumber(h[3]) or 0), tint = GOOD })"
+    },
+    {
+      "orig": "                if #history == 0 then table.insert(out, { icon = \"shoot\", label = \"Your films will be listed here\", off = true }) end",
+      "zh": "                if #history == 0 then table.insert(out, { icon = \"shoot\", label = \"你的作品将显示在这里\", off = true }) end"
+    },
+    {
+      "orig": "                    table.insert(out, { icon = if locked then \"lock\" else \"studios\", label = st.name, off = locked,",
+      "zh": "                    table.insert(out, { icon = if locked then \"lock\" else \"studios\", label = studio_cn(st.name), off = locked,"
+    },
+    {
+      "orig": "                        sub = if locked then string.format(\"Opens at fame %d\", st.min_fame) elseif deal ~= nil and deal.si == i then string.format(\"Contract: %d of 3 films\", deal.done) else mood(i),",
+      "zh": "                        sub = if locked then string.format(\"名气 %d 解锁\", st.min_fame) elseif deal ~= nil and deal.si == i then string.format(\"合约进度：%d/3 部\", deal.done) else mood(i),"
+    },
+    {
+      "orig": "                hero(ui, \"career\", string.upper(fame_title()), string.format(\"Fame %d\", math.floor(fame)), string.format(\"New offers in %s\", mmss(offer_refresh)), fame / 100)",
+      "zh": "                hero(ui, \"career\", string.upper(fame_title()), string.format(\"名气 %d\", math.floor(fame)), string.format(\"%s 后刷新通告\", mmss(offer_refresh)), fame / 100)"
+    },
+    {
+      "orig": "                    hero(ui, \"shoot\", \"NOTHING BOOKED\", \"Free today\", \"Pick a job, then go to the studio\")",
+      "zh": "                    hero(ui, \"shoot\", \"暂无预约\", \"今日空闲\", \"先接一份通告，再前往片场\")"
+    },
+    {
+      "orig": "                local word = if j.phase == \"travel\" then \"Go to the set\" elseif j.phase == \"spawning\" then \"Cast is arriving\" elseif j.phase == \"ready\" then \"Ready to shoot\" elseif j.phase == \"filming\" then \"Filming\" else \"Wrapped\"",
+      "zh": "                local word = if j.phase == \"travel\" then \"前往片场\" elseif j.phase == \"spawning\" then \"人员进场中\" elseif j.phase == \"ready\" then \"准备就绪\" elseif j.phase == \"filming\" then \"拍摄中\" else \"已杀青\""
+    },
+    {
+      "orig": "                local y = art_head(ui, photo_of(j.offer.si, j.offer.card), cap(j.offer.shoot), \"with \" .. j.offer.costar.name .. \" for \" .. j.offer.studio.name, word)",
+      "zh": "                local y = art_head(ui, photo_of(j.offer.si, j.offer.card), cap(j.offer.shoot), \"搭档：\" .. j.offer.costar.name .. \" · \" .. studio_cn(j.offer.studio.name), word)"
+    },
+    {
+      "orig": "                ui.tiles(y, { { \"money\", \"Pay\", money(j.offer.pay) }, if j.phase == \"filming\" then { \"clock\", \"Take\", mmss(j.scene_time) .. \" / \" .. mmss(j.offer.len) } else { \"route\", \"Distance\", if j.phase == \"travel\" then string.format(\"%d m\", (j :: any).dist or 0) else \"On set\" } })",
+      "zh": "                ui.tiles(y, { { \"money\", \"片酬\", money(j.offer.pay) }, if j.phase == \"filming\" then { \"clock\", \"时长\", mmss(j.scene_time) .. \" / \" .. mmss(j.offer.len) } else { \"route\", \"距离\", if j.phase == \"travel\" then string.format(\"%d m\", (j :: any).dist or 0) else \"已在片场\" } })"
+    },
+    {
+      "orig": "                ui.text(if j.phase == \"ready\" then \"Next to your co-star: \" .. (SU.named(\"quick_start\") or \"?\") .. \" or \" .. (SU.named(\"pad_quick_start\") or \"?\") else string.format(\"The director needs %s. Variety pays extra.\", mmss(j.offer.len)), 32, y + 126, 25, ui.C.DIM, nil, nil, ui.W - 64)",
+      "zh": "                ui.text(if j.phase == \"ready\" then \"站到搭档身旁按：\" .. (SU.named(\"quick_start\") or \"?\") .. \" 或 \" .. (SU.named(\"pad_quick_start\") or \"?\") else string.format(\"导演要求拍满 %s，多换动作有额外加薪。\", mmss(j.offer.len)), 32, y + 126, 25, ui.C.DIM, nil, nil, ui.W - 64)"
+    },
+    {
+      "orig": "                ui.tiles(128, { { \"career\", \"Fame\", string.format(\"%d\", math.floor(fame)) }, { \"shoot\", \"Films\", tostring(math.floor(jobs_done)) }, { \"money\", \"Earned\", money(earned) }, { \"money\", \"Best pay\", money(best_pay) } })",
+      "zh": "                ui.tiles(128, { { \"career\", \"名气\", string.format(\"%d\", math.floor(fame)) }, { \"shoot\", \"作品\", tostring(math.floor(jobs_done)) }, { \"money\", \"总收入\", money(earned) }, { \"money\", \"最高片酬\", money(best_pay) } })"
+    },
+    {
+      "orig": "    local COMMENTS = { \"That lighting is unreal.\", \"Best one yet!\", \"The camera work is so good.\", \"Who picked this location? Wow.\", \"Subscribed right away.\", \"Leonida's finest.\", \"This studio never misses.\", \"The ending got me.\",",
+      "zh": "    local COMMENTS = { \"这打光绝了。\", \"迄今为止最棒的一部！\", \"运镜太丝滑了。\", \"这场地谁挑的？真会选。\", \"看完直接关注了。\", \"列奥尼达顶流水平。\", \"这家片厂出品必属精品。\", \"结尾太上头了。\","
+    },
+    {
+      "orig": "        \"Watching from Port Gellhorn.\", \"Upload more please.\", \"The soundtrack though!\", \"Pure cinema.\", \"Mile Zero says hi.\", \"Is that Vice Beach?\", \"10/10, no notes.\", \"Worth the subscription.\", \"My new favourite channel.\" }",
+      "zh": "        \"盖尔霍恩港观众发来贺电。\", \"多更点，爱看。\", \"这配乐也太带感了！\", \"纯粹的视听享受。\", \"零号里程碑老粉报道。\", \"这是罪恶海滩吗？\", \"满分 10 分，毫无瑕疵。\", \"这订阅值回票价了。\", \"我的新晋宝藏频道。\" }"
+    },
+    {
+      "orig": "        return { title = \"Now playing\", rows = function()",
+      "zh": "        return { title = \"正在播放\", rows = function()"
+    },
+    {
+      "orig": "            return { { icon = if p.on then \"pause\" else \"play\", label = if p.t >= v.len then \"Play again\" elseif p.on then \"Pause\" else \"Play\", go = function() if p.t >= v.len then p.t = 0 end p.on = not p.on end,",
+      "zh": "            return { { icon = if p.on then \"pause\" else \"play\", label = if p.t >= v.len then \"重播\" elseif p.on then \"暂停\" else \"播放\", go = function() if p.t >= v.len then p.t = 0 end p.on = not p.on end,"
+    },
+    {
+      "orig": "                ui.text(if v.place ~= \"\" then \"Filmed at \" .. v.place else v.studio, ui.W / 2, ty + 60, 25, ui.C.ACC, \"bold\", \"center\", w - 40)",
+      "zh": "                ui.text(if v.place ~= \"\" then \"取景地：\" .. v.place else studio_cn(v.studio), ui.W / 2, ty + 60, 25, ui.C.ACC, \"bold\", \"center\", w - 40)"
+    },
+    {
+      "orig": "            ui.text(short_num(v.views) .. \" views\", 68, y, 27, ui.C.TEXT, \"bold\")",
+      "zh": "            ui.text(short_num(v.views) .. \" 次播放\", 68, y, 27, ui.C.TEXT, \"bold\")"
+    },
+    {
+      "orig": "            ui.text(string.format(\"%d%% like it\", math.floor(v.likes_pct * 100 + 0.5)), 366, y, 27, ui.C.TEXT, \"bold\")",
+      "zh": "            ui.text(string.format(\"%d%% 好评\", math.floor(v.likes_pct * 100 + 0.5)), 366, y, 27, ui.C.TEXT, \"bold\")"
+    },
+    {
+      "orig": "        return { title = \"Comments\", rows = function()",
+      "zh": "        return { title = \"观众评论\", rows = function()"
+    },
+    {
+      "orig": "            if #out == 0 then table.insert(out, { icon = \"chat\", label = \"No comments yet\", off = true }) end",
+      "zh": "            if #out == 0 then table.insert(out, { icon = \"chat\", label = \"暂无评论\", off = true }) end"
+    },
+    {
+      "orig": "        return { title = \"Video\", rows = function()",
+      "zh": "        return { title = \"视频详情\", rows = function()"
+    },
+    {
+      "orig": "            if not v.out and v.edit > 0 then table.insert(out, { icon = \"clock\", label = \"Being edited\", value = mmss(v.edit), off = true })",
+      "zh": "            if not v.out and v.edit > 0 then table.insert(out, { icon = \"clock\", label = \"后期剪辑中\", value = mmss(v.edit), off = true })"
+    },
+    {
+      "orig": "            elseif not v.out then table.insert(out, { icon = \"up\", label = \"Release now\", value = if prime() then \"Prime time\" else \"Best after 19:00\", tint = if prime() then GOOD else GOLD, go = function() After.say(release(v)) end }) end",
+      "zh": "            elseif not v.out then table.insert(out, { icon = \"up\", label = \"立即发布\", value = if prime() then \"黄金时段\" else \"19:00 后发布更佳\", tint = if prime() then GOOD else GOLD, go = function() After.say(release(v)) end }) end"
+    },
+    {
+      "orig": "            table.insert(out, { icon = \"play\", label = if v.out then \"Play\" else \"Preview\", go = function() After.show(player_view(v)) end })",
+      "zh": "            table.insert(out, { icon = \"play\", label = if v.out then \"播放\" else \"预览\", go = function() After.show(player_view(v)) end })"
+    },
+    {
+      "orig": "            table.insert(out, { icon = \"tag\", label = \"Price\", value = PRICES[v.price].name, side = function(by) v.price = math.clamp(v.price + by, 1, 3) end, go = function() v.price = v.price % 3 + 1 end })",
+      "zh": "            table.insert(out, { icon = \"tag\", label = \"定价\", value = PRICES[v.price].name, side = function(by) v.price = math.clamp(v.price + by, 1, 3) end, go = function() v.price = v.price % 3 + 1 end })"
+    },
+    {
+      "orig": "                table.insert(out, { icon = \"up\", label = if v.promo > 0 then \"Promotion running\" elseif done then \"Promoted twice already\" else \"Promote it\", value = if v.promo > 0 then mmss(v.promo) elseif done then nil :: any else money(cost),",
+      "zh": "                table.insert(out, { icon = \"up\", label = if v.promo > 0 then \"推广进行中\" elseif done then \"已推广上限（2 次）\" else \"花钱推广\", value = if v.promo > 0 then mmss(v.promo) elseif done then nil :: any else money(cost),"
+    },
+    {
+      "orig": "                            After.say(\"Promotion on for 10 minutes\")",
+      "zh": "                            After.say(\"已开启 10 分钟推广\")"
+    },
+    {
+      "orig": "                        else After.say(\"You don't have enough cash\") end",
+      "zh": "                        else After.say(\"你的现金不足\") end"
+    },
+    {
+      "orig": "                table.insert(out, { icon = \"chat\", label = \"Comments\", value = short_num(v.views * 0.002), go = function() After.show(comments_view(v)) end })",
+      "zh": "                table.insert(out, { icon = \"chat\", label = \"观众评论\", value = short_num(v.views * 0.002), go = function() After.show(comments_view(v)) end })"
+    },
+    {
+      "orig": "            local y = art_head(ui, v.card, v.title, if v.place ~= \"\" then v.studio .. \", \" .. v.place else v.studio, if v.out then mmss(v.len) elseif v.edit > 0 then \"Editing\" else \"Not released\")",
+      "zh": "            local y = art_head(ui, v.card, v.title, if v.place ~= \"\" then studio_cn(v.studio) .. \" · \" .. v.place else studio_cn(v.studio), if v.out then mmss(v.len) elseif v.edit > 0 then \"剪辑中\" else \"待发布\")"
+    },
+    {
+      "orig": "            ui.tiles(y, if v.out then { { \"play\", \"Views\", short_num(v.views) }, { \"heart\", \"Likes\", string.format(\"%d%%\", math.floor(v.likes_pct * 100 + 0.5)) } }",
+      "zh": "            ui.tiles(y, if v.out then { { \"play\", \"播放量\", short_num(v.views) }, { \"heart\", \"好评率\", string.format(\"%d%%\", math.floor(v.likes_pct * 100 + 0.5)) } }"
+    },
+    {
+      "orig": "                else { { \"clock\", \"Length\", mmss(v.len) }, { \"tag\", \"Per 1K views\", money(PRICES[v.price].share) } })",
+      "zh": "                else { { \"clock\", \"时长\", mmss(v.len) }, { \"tag\", \"千次播放收益\", money(PRICES[v.price].share) } })"
+    },
+    {
+      "orig": "        return { icon = if v.out then \"videos\" else \"up\", label = v.title, sub = if v.out then string.format(\"%d%% likes, %s\", math.floor(v.likes_pct * 100 + 0.5), PRICES[v.price].name) elseif v.edit > 0 then (if auto_post then \"Goes live in \" else \"Ready in \") .. mmss(v.edit) else \"Ready to release\",",
+      "zh": "        return { icon = if v.out then \"videos\" else \"up\", label = v.title, sub = if v.out then string.format(\"%d%% 好评 · %s\", math.floor(v.likes_pct * 100 + 0.5), PRICES[v.price].name) elseif v.edit > 0 then (if auto_post then \"上线倒计时 \" else \"剪辑剩余 \") .. mmss(v.edit) else \"待发布\","
+    },
+    {
+      "orig": "            value = if v.out then short_num(v.views) else \"NEW\", tint = if v.out then nil else GOLD, go = function() After.show(video_view(v)) end }",
+      "zh": "            value = if v.out then short_num(v.views) else \"新片\", tint = if v.out then nil else GOLD, go = function() After.show(video_view(v)) end }"
+    },
+    {
+      "orig": "        pages = { { id = \"home\", tab = \"Home\", title = \"Afterdark\", icon = \"home\" }, { id = \"videos\", tab = \"Videos\", title = \"My videos\", icon = \"videos\" },",
+      "zh": "        pages = { { id = \"home\", tab = \"主页\", title = \"Afterdark\", icon = \"home\" }, { id = \"videos\", tab = \"视频\", title = \"我的视频\", icon = \"videos\" },"
+    },
+    {
+      "orig": "            { id = \"ranks\", tab = \"Ranks\", title = \"Top channels\", icon = \"ranks\" }, { id = \"money\", tab = \"Earnings\", title = \"Earnings\", icon = \"money\" } },",
+      "zh": "            { id = \"ranks\", tab = \"排行\", title = \"热门频道\", icon = \"ranks\" }, { id = \"money\", tab = \"收益\", title = \"频道收益\", icon = \"money\" } },"
+    },
+    {
+      "orig": "                for i = 1, math.min(3, #videos) do table.insert(out, video_row(videos[i])) end\n                if #videos == 0 then table.insert(out, { icon = \"shoot\", label = \"No videos yet\", sub = \"Finish a Leonida Films shoot first\", off = true }) end",
+      "zh": "                for i = 1, math.min(3, #videos) do table.insert(out, video_row(videos[i])) end\n                if #videos == 0 then table.insert(out, { icon = \"shoot\", label = \"暂无视频\", sub = \"请先在列奥尼达影业完成拍摄\", off = true }) end"
+    },
+    {
+      "orig": "                table.insert(out, { icon = \"ranks\", label = \"Your rank\", value = \"#\" .. at, go = function() After.go(\"ranks\") end })",
+      "zh": "                table.insert(out, { icon = \"ranks\", label = \"当前排名\", value = \"#\" .. at, go = function() After.go(\"ranks\") end })"
+    },
+    {
+      "orig": "                for _, v in videos do table.insert(out, video_row(v)) end\n                if #videos == 0 then table.insert(out, { icon = \"shoot\", label = \"No videos yet\", sub = \"Finish a Leonida Films shoot first\", off = true }) end",
+      "zh": "                for _, v in videos do table.insert(out, video_row(v)) end\n                if #videos == 0 then table.insert(out, { icon = \"shoot\", label = \"暂无视频\", sub = \"请先在列奥尼达影业完成拍摄\", off = true }) end"
+    },
+    {
+      "orig": "                table.insert(out, { icon = \"money\", label = \"Cash out now\", sub = \"10% fee, or wait for the free payout\", value = money(due * 0.9), tint = GOOD, off = due * 0.9 < 1, go = function()",
+      "zh": "                table.insert(out, { icon = \"money\", label = \"立即提现\", sub = \"收取 10% 手续费，或等待免费结算\", value = money(due * 0.9), tint = GOOD, off = due * 0.9 < 1, go = function()"
+    },
+    {
+      "orig": "                    After.say(if pay > 0 then money(pay) .. \" is in your wallet\" else \"Nothing to pay out yet\")",
+      "zh": "                    After.say(if pay > 0 then money(pay) .. \" 已到账\" else \"暂无可提现收益\")"
+    },
+    {
+      "orig": "                table.insert(out, { icon = \"clock\", label = \"Next payout\", value = mmss(payout_timer) })",
+      "zh": "                table.insert(out, { icon = \"clock\", label = \"下次自动结算\", value = mmss(payout_timer) })"
+    },
+    {
+      "orig": "                table.insert(out, { icon = \"up\", label = \"Post new films\", value = if auto_post then \"By itself\" else \"Ask me\", side = function() flip() end, go = flip })",
+      "zh": "                table.insert(out, { icon = \"up\", label = \"新片自动发布\", value = if auto_post then \"自动上线\" else \"手动确认\", side = function() flip() end, go = flip })"
+    },
+    {
+      "orig": "                table.insert(out, { icon = \"tag\", label = \"Price of new films\", value = PRICES[new_price].name, side = price, go = function() price(1) end })",
+      "zh": "                table.insert(out, { icon = \"tag\", label = \"新片默认定价\", value = PRICES[new_price].name, side = price, go = function() price(1) end })"
+    },
+    {
+      "orig": "                hero(ui, \"people\", \"SUBSCRIBERS\", short_num(subs), string.format(\"%s views, +%s a minute\", short_num(total), short_num(now * 60)))",
+      "zh": "                hero(ui, \"people\", \"订阅粉丝\", short_num(subs), string.format(\"%s 播放 · +%s/分\", short_num(total), short_num(now * 60)))"
+    },
+    {
+      "orig": "                ui.tiles(128, { { \"money\", \"Not paid yet\", money(due) }, { \"money\", \"Paid so far\", money(ad_total) } })",
+      "zh": "                ui.tiles(128, { { \"money\", \"待结算\", money(due) }, { \"money\", \"累计已结算\", money(ad_total) } })"
+    },
+    {
+      "orig": "                ui.text(\"Last payouts\", 48, 268, 26, ui.C.DIM, \"bold\")",
+      "zh": "                ui.text(\"近期结算记录\", 48, 268, 26, ui.C.DIM, \"bold\")"
+    },
+    {
+      "orig": "                if #payouts == 0 then ui.text(\"Your first payout will show here\", ui.W / 2, 390, 27, ui.C.DIM, nil, \"center\") else ui.text(\"Best \" .. money(top), ui.W - 48, 268, 26, ui.C.TEXT, \"bold\", \"right\") end",
+      "zh": "                if #payouts == 0 then ui.text(\"首笔结算将显示在此处\", ui.W / 2, 390, 27, ui.C.DIM, nil, \"center\") else ui.text(\"最高 \" .. money(top), ui.W - 48, 268, 26, ui.C.TEXT, \"bold\", \"right\") end"
+    },
+    {
+      "orig": "        for _, a in { { \"leonida_films\", \"Leonida Films\", \"leonida_films/films_icon.png\", Films }, { \"afterdark\", \"Afterdark\", \"leonida_films/afterdark.png\", After } } do",
+      "zh": "        for _, a in { { \"leonida_films\", \"列奥尼达影业\", \"leonida_films/films_icon.png\", Films }, { \"afterdark\", \"Afterdark\", \"leonida_films/afterdark.png\", After } } do"
+    },
+    {
+      "orig": "            table.insert(docks, Dock.new({ id = a[1], label = a[2], icon_path = a[3], app = a[4], log = \"leonida_films: \" .. a[2] .. \": \" }))",
+      "zh": "            table.insert(docks, Dock.new({ id = a[1], label = a[2], icon_path = a[3], app = a[4], log = \"leonida_films: \" .. a[1] .. \": \" }))"
+    },
+    {
+      "orig": "    vise.events.emit(\"kz_hub:add\", { id = \"films_accept\", label = \"Accept the current offer\", group = \"Leonida Films\" })",
+      "zh": "    vise.events.emit(\"kz_hub:add\", { id = \"films_accept\", label = \"接下当前通告\", group = \"列奥尼达影业\" })"
+    },
+    {
+      "orig": "    vise.events.emit(\"kz_hub:add\", { id = \"films_next\", label = \"Next offer\", group = \"Leonida Films\" })",
+      "zh": "    vise.events.emit(\"kz_hub:add\", { id = \"films_next\", label = \"查看下一条通告\", group = \"列奥尼达影业\" })"
+    },
+    {
+      "orig": "    vise.events.emit(\"kz_hub:add\", { id = \"films_goto\", label = \"Go to the set (next to your co-star)\", group = \"Leonida Films\" })",
+      "zh": "    vise.events.emit(\"kz_hub:add\", { id = \"films_goto\", label = \"前往片场（搭档身旁）\", group = \"列奥尼达影业\" })"
+    },
+    {
+      "orig": "    vise.events.emit(\"kz_hub:add\", { id = \"films_cancel\", label = \"Cancel the booked shoot\", group = \"Leonida Films\" })",
+      "zh": "    vise.events.emit(\"kz_hub:add\", { id = \"films_cancel\", label = \"取消已预约的拍摄\", group = \"列奥尼达影业\" })"
+    },
+    {
+      "orig": "        local line = if wait ~= nil then string.format(\"Start again within %d s, %s still needed\", math.ceil(wait), mmss(need - t))",
+      "zh": "        local line = if wait ~= nil then string.format(\"%d 秒内继续拍，还差 %s\", math.ceil(wait), mmss(need - t))"
+    },
+    {
+      "orig": "            elseif done and shoot then \"Finish whenever you like, \" .. mmss(t) else string.format(\"%s of %s\", mmss(t), mmss(need))",
+      "zh": "            elseif done and shoot then \"可随时收工 · \" .. mmss(t) else string.format(\"%s / %s\", mmss(t), mmss(need))"
+    },
+    {
+      "orig": "        text(12, 9, if wait ~= nil then \"STOPPED\" elseif done and shoot then \"GOT IT\" elseif done then \"GOAL\" elseif shoot then \"REC\" else \"TIME\", cr, cg, cb)",
+      "zh": "        text(12, 9, if wait ~= nil then \"已暂停\" elseif done and shoot then \"已达标\" elseif done then \"已达成\" elseif shoot then \"录制中\" else \"计时\", cr, cg, cb)"
+    },
+    {
+      "orig": "                notify(\"No shoot booked. Accept one in the Leonida Films app first.\", 4)",
+      "zh": "                notify(\"尚未预约拍摄，请先在列奥尼达影业应用中接单。\", 4)"
+    },
+    {
+      "orig": "            notify(\"Shoot cancelled.\", 3)",
+      "zh": "            notify(\"拍摄已取消。\", 3)"
+    },
+    {
+      "orig": "        if before < free_goal and before + step >= free_goal then notify(\"Timer: you reached \" .. mmss(free_goal) .. \".\", 4) end",
+      "zh": "        if before < free_goal and before + step >= free_goal then notify(\"计时器：已达到目标时长 \" .. mmss(free_goal) .. \"。\", 4) end"
+    },
+    {
+      "orig": "        notify(\"Leonida Films: new job offers are in. Check the app.\", 5)",
+      "zh": "        notify(\"列奥尼达影业：有新通告了，快打开应用看看。\", 5)"
+    }
+  ]
+}
